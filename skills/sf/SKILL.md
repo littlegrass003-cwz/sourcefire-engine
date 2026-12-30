@@ -4,7 +4,7 @@ description: SF 内容操盘系统主入口。不确定用哪个技能时用它�
 source_of_truth: skills/sf/SKILL.md
 ---
 
-> **工作区检查**：先定位用户打开的框架，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节解析 `.sf/config.json`。仅按任务需要关联项目，不自动访谈。只选用当前项目的知识与方法，未提供时用用户材料和基本流程，禁止假称读过资料。
+> **工作区检查**：先定位用户打开的 SourceFire Engine 根目录，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节解析 `.sf/config.json`。仅按任务需要关联项目，不自动访谈。只选用当前项目的知识与方法，未提供时用用户材料和基本流程，禁止假称读过资料。
 
 # sf
 

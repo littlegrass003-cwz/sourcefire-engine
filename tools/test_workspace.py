@@ -10,7 +10,7 @@ import unittest
 class WorkspaceTest(unittest.TestCase):
     def test_lifecycle(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp) / "framework"
+            root = Path(tmp) / "sourcefire-engine"
             src = Path(__file__).resolve().parents[1]
             shutil.copytree(src / "templates", root / "templates")
             (root / "tools").mkdir()

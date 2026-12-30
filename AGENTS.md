@@ -1,6 +1,6 @@
 # Agent Operating Rules
 
-This public framework uses an external private workspace.
+SourceFire Engine uses an external private workspace.
 
 ## Universal Front Door (any host)
 
@@ -18,7 +18,7 @@ The source of truth for skill logic is always `skills/*/SKILL.md`. Distribution 
 
 ## Start Here
 
-**工作区检查**：先定位用户打开的框架，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节解析 `.sf/config.json`。仅按任务需要关联项目，不自动访谈。只选用当前项目的知识与方法，未提供时用用户材料和基本流程，禁止假称读过资料。
+**工作区检查**：先定位用户打开的 SourceFire Engine 根目录，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节解析 `.sf/config.json`。仅按任务需要关联项目，不自动访谈。只选用当前项目的知识与方法，未提供时用用户材料和基本流程，禁止假称读过资料。
 
 Before doing project work:
 
@@ -54,7 +54,7 @@ The global knowledge base (`knowledge/concepts/`, `books/`, `reference/`) is **n
 3. The two-step is user-led: after writing the neutral card, **ask** whether to land it onto a specific project; only on confirmation write the project version. (See `skills/sf-know-zhishi/SKILL.md`.)
 4. Global concept cards carry **no "可用于哪些项目" field**. Project fit lives in the project layer, not the global card.
 
-Rationale: each project owns its own library; project bases are each business's private adaptation. Mixing project specifics into global cards is exactly what makes the framework leak private data and stop being reusable.
+Rationale: each project owns its own library; project bases are each business's private adaptation. Mixing project specifics into global cards is exactly what makes the engine leak private data and stop being reusable.
 
 ## Content Workflow
 

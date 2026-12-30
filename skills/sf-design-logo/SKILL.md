@@ -3,7 +3,7 @@ name: sf-design-logo
 description: "品牌Logo与标识的概念设计+生成提示词。为品牌/账号/门店/产品想清楚logo方向(字标/图形标/头像/App图标/favicon的核心创意)，产出:1)2-3个差异化概念方向+理由，2)给AI绘图工具(Midjourney/即梦/Recraft/Ideogram等)或设计师用的精确提示词/brief，3)配色与字体建议。⚠️本技能不假装用手写SVG直接出成品——那只能做示意；真正好看的成品靠图像生成工具或设计师落地。拒绝AI味渐变球/万能飘带/clipart。区别于sf-design-icon(成套功能图标)。"
 ---
 
-> **工作区检查**：先定位用户打开的框架，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节解析 `.sf/config.json`。仅按任务需要关联项目，不自动访谈。只选用当前项目的知识与方法，未提供时用用户材料和基本流程，禁止假称读过资料。
+> **工作区检查**：先定位用户打开的 SourceFire Engine 根目录，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节解析 `.sf/config.json`。仅按任务需要关联项目，不自动访谈。只选用当前项目的知识与方法，未提供时用用户材料和基本流程，禁止假称读过资料。
 
 # sf-design-logo · 品牌Logo：概念方向 + 生成提示词
 

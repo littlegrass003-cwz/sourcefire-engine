@@ -31,4 +31,4 @@
 
 单账号状态卡路径为 `<PROJECTS_ROOT>/<项目>/output/内容循环/<content-id>.md`。实际指针填写可解析的真实路径。
 
-规则源头见框架根目录 `AGENTS.md` 的 "Content Loop Hard Gate" 小节。
+规则源头见引擎根目录 `AGENTS.md` 的 "Content Loop Hard Gate" 小节。

@@ -14,7 +14,7 @@ CONFIG = ROOT / ".sf/config.json"
 def external(value):
     p = (ROOT / Path(value).expanduser()).resolve()
     if p == ROOT or ROOT in p.parents or p in ROOT.parents:
-        raise ValueError("Choose an independent directory outside the framework")
+        raise ValueError("Choose an independent directory outside sourcefire-engine")
     return p
 
 
