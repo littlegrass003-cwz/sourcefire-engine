@@ -1,6 +1,4 @@
-# SourceFire Engine
-
-![BYTE 指向 /sf，火星依次亮起。星星之火，可以燎原。](docs/images/byte/start.gif)
+![SourceFire Engine · 从一个项目开始，无限进化你的第二大脑](docs/images/byte/engine-hero.gif)
 
 **让 AI 成为你的项目第二大脑。** 从定位、公域获客到私域成交，把每次复盘的经验留在项目里，供下一次决策参考。
 
