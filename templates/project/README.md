@@ -1,8 +1,16 @@
-# 我的项目 · 档案格式 v2
+# 我的项目
 
-这里是独立的项目副本。先在 `project-info.md` 记录业务、受众、目标和边界，把真实材料放到 `knowledge/`。可以直接告诉 AI 有哪些变化，让它更新这份项目。引擎升级不会覆盖这里。
+第一次使用，先告诉 AI 你在做什么、服务谁、当前目标是什么，以及哪些信息不能公开。可以只提供已有资料，未知项留待补充。
 
-profile/ 放主体资料与协作偏好，management/ 保存本项目经营决策，methods/ 保存方法，knowledge/ 存知识与参考，assets/ 存品牌资产，archive/ 存历史版本。迁移时复制整个项目。
+| 想做什么 | 打开哪里 |
+| --- | --- |
+| 更新核心事实和业务范围 | [项目档案](project-info.md) |
+| 确认可用的说法和素材 | [公开边界](compliance.md) · [知识与素材](knowledge/README.md) |
+| 记录身份、偏好和经营决策 | [主体档案](profile/README.md) · [经营管理](management/README.md) |
+| 选择要做的内容 | [选题池](output/topics.md) |
+| 回看效果 | [复盘记录](review.md) · [待复盘规则](output/review_pending/_README.md) |
+
+`methods/` 保存本项目认可的方法，`assets/` 保存品牌与设计资产，`archive/` 保留停用资料。迁移时复制整个项目。引擎升级不会覆盖已有档案。
 
 ## 按需扩展
 

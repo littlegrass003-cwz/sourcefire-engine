@@ -1,174 +1,220 @@
-# 🔥 SourceFire Engine
+# SourceFire Engine
 
-> 一套可跨 **Claude · ChatGPT · Codex · WorkBuddy** 使用的 AI 内容运营技能引擎。
-> 从选题、文案、剪辑、封面、发布，到私域成交、复盘、知识沉淀——一条流水线，30+ 个即装即用的 `sf-` 技能。
+![BYTE 指向 /sf，火星依次亮起。星星之火，可以燎原。](docs/images/byte/start.gif)
 
-引擎提供技能、工具与空模板。用户拥有项目内的知识、方法、业务档案和作品。升级引擎不会更新已有项目。
+**让 AI 成为你的项目第二大脑。** 从定位、公域获客到私域成交，把每次复盘的经验留在项目里，供下一次决策参考。
 
-> **从旧版升级前**，先把旧知识库及本地修改备份到仓库外，再拉取新版。详见 [迁移步骤](STRUCTURE.md)。
+![SourceFire 操作流程：从 /sf 进入，建档定位，开展公域内容和私域跟进，复盘后用项目记录调整下一轮经营](docs/images/byte/workflow.png)
 
-## 安装
+跟着 BYTE 试一次。输入 `/sf`，用一句话说清你想解决的问题，引擎会帮你选择下一步。
 
-技能就是 `skills/<名字>/SKILL.md`，四个主流 Agent 工具都原生识别这个格式。按你的工具选一种：
+[查看流程大图](docs/images/byte/workflow.png) · [获取 BYTE 素材](#吉祥物-byte) · [快速开始](#快速开始) · [日常使用](#日常使用) · [技能目录](#技能目录) · [命令行](#命令行) · [迁移与备份](#迁移与备份)
+
+> 从旧版升级？请先把仓库内的 `知识库/`、`knowledge/`、旧项目和本地配置备份到仓库外，再更新代码。新版不再随引擎分发知识库。
+
+## 快速开始
+
+### 1. 下载并打开引擎
+
+下载仓库压缩包并解压，或在终端运行以下命令。
 
 ```bash
-# 克隆
 git clone https://github.com/littlegrass003-cwz/sourcefire-engine.git
 cd sourcefire-engine
 ```
 
-| 工具 | 怎么装 |
+用支持本地文件操作的 AI 工具打开整个 `sourcefire-engine` 目录。使用现有技能无需先复制到全局技能目录。各工具对斜杠命令和文件访问的支持不同。
+
+| 工具 | 从哪里开始 |
 | --- | --- |
-| **Claude Code** | `cp -R skills/* ~/.claude/skills/` ，重启后 `/sf` 可用 |
-| **WorkBuddy** | `cp -R skills/* ~/.workbuddy/skills/`（或在 WorkBuddy「技能」里上传 zip 技能包），重启生效 |
-| **Codex** | `cp -R skills/* ~/.codex/skills/` |
-| **Grok** | `cp -R skills/* ~/.grok/skills/` |
-| **ChatGPT（网页/App）** | 不读本地技能目录。把整个文件夹给它，开场说一句：**“先读 AGENTS.md，再按它说的做”** |
+| <img src="docs/images/platforms/codex.png" width="22" height="22" align="absmiddle" alt=""> **Codex** | 打开项目后读取 [AGENTS.md](AGENTS.md) |
+| <img src="docs/images/platforms/claude-code.png" width="22" height="22" align="absmiddle" alt=""> **Claude Code** | [CLAUDE.md](CLAUDE.md) 指向同一份规则 |
+| <img src="docs/images/platforms/grok.png" width="22" height="22" align="absmiddle" alt=""> **Grok** | 在能访问引擎文件的会话中发送下面的开场语 |
+| <img src="docs/images/platforms/chatgpt.png" width="22" height="22" align="absmiddle" alt=""> **ChatGPT** | 在能访问引擎文件的会话中发送下面的开场语 |
+| <img src="docs/images/platforms/workbuddy.png" width="22" height="22" align="absmiddle" alt=""> **WorkBuddy** | 在能访问引擎文件的会话中发送下面的开场语 |
 
-> 也可以不装进技能目录，直接把**整个文件夹**交给工具当工作目录 —— 它读 `AGENTS.md` 就能拿到全套规则和技能。
-> 消费版 ChatGPT / WorkBuddy 打开文件夹不会自动找入口文件，用那句开场白触发即可（详见下方「跨平台接入」）。
+```text
+先读 AGENTS.md，再读 skills/sf/SKILL.md。帮我检查当前工作空间，列出可以选择的项目。
+```
 
-## 首次使用
+如果工具不识别 `/sf`，直接用这句开场语。没有本地文件权限时可以用提供的材料临时体验，但无法在电脑上保存项目或切换配置。
 
-在 AI 工具中打开引擎目录，输入 `/sf`。可以创建工作区、关联已有工作区或先试用。先问工作区存放位置。每次创建项目若没说位置，先问是否沿用当前集合。也可直接说“在 ~/我的工作区/projects 新建社区面馆”。同名目录不会被覆盖。
+### 2. 选择工作空间
 
-可选命令行工具使用 Python 3。在引擎根目录执行，已有工作区把 init 换成 link。
+第一次使用时，告诉 AI 你希望把资料放在哪里。下面三种说法任选一种。
+
+| 情况 | 可以直接这样说 |
+| --- | --- |
+| 第一次使用 | `/sf 在引擎旁边新建 sourcefire-workspace，作为我的工作空间。` |
+| 已有工作空间 | `/sf 关联 ~/工作资料/公司工作区，先列出 projects 下的项目。` |
+| 暂时体验 | `/sf 只分析我接下来提供的文案，这次不建档、不保存。` |
+
+### 3. 创建或选择项目
+
+```text
+/sf 在当前工作空间的 projects 下新建「社区面馆」并选中。
+这是一家社区午餐店，主要服务附近上班族。
+本周想让新顾客了解午餐怎么选，价格和营业时间等我补充。
+```
+
+如果已有项目，直接说「切换到社区面馆」，也可以给出已有项目文件夹的完整路径。每次新建时，如果没说明存放位置，AI 会先询问。新项目从[官方空模板](templates/project/)复制，同名目录不会被覆盖。你只需要维护自己的项目。
+
+## 资料放在哪里
+
+![系统架构：Engine 关联工作空间，Workspace 记录当前选择，Project 独立保存档案、知识、账号和作品](docs/images/architecture.png)
+
+**引擎提供能力，工作空间组织项目，项目保存业务记忆。** 例如在客户工作空间中选中「社区面馆」后，默认只使用面馆的资料。「街角花店」的档案和经营记录保留在它自己的目录里。
+
+```text
+工作目录/
+├── sourcefire-engine/                  引擎
+│   ├── skills/                         技能说明
+│   ├── templates/                      空白模板
+│   ├── tools/                          初始化、检查和打包
+│   └── .sf/config.json                 当前工作空间的位置
+└── sourcefire-workspace/               工作空间
+    ├── .sf/workspace.json              当前项目和账号选择
+    └── projects/
+        ├── 社区面馆/
+        │   ├── project-info.md         核心事实
+        │   ├── compliance.md           合规与授权
+        │   ├── review.md               复盘与验证
+        │   ├── profile/                主体档案与协作偏好
+        │   ├── management/             经营与决策
+        │   ├── knowledge/              知识、案例和参考
+        │   ├── methods/                本项目认可的方法
+        │   ├── assets/                 品牌与设计素材
+        │   ├── output/                 选题、草稿与状态卡
+        │   └── archive/                历史版本
+        └── 街角花店/                    另一份独立项目
+```
+
+工作空间只负责组织项目。两个客户即使经营同类业务，也各自维护资料。同一品牌有多个账号时，可在项目内增加 `账号/<账号名>/`，分别记录人设、语气、作品和复盘。详见[项目说明](templates/project/README.md)。
+
+项目隔离依靠目录、当前选择和技能读取规则。处理敏感项目时，请同时限制宿主工具的文件访问权限。不要把整个私人工作空间上传到公开仓库。
+
+## 日常使用
+
+以下示例可以在选定项目后直接发送给 AI。斜杠命令仅适用于已识别相应技能的工具。
+
+| 想做什么 | 示例 |
+| --- | --- |
+| 更新档案 | `/sf-core-info 午餐新增了两种套餐。先核对我给的菜单，再更新产品资料。` |
+| 准备选题 | `/sf-media-xuanti 围绕午休时间短，给我 5 个能在店内实拍的选题。` |
+| 收集素材 | `/sf-media-biandao 选第 2 个，列出要问店长的问题，别替他写答案。` |
+| 制作口播 | `/sf-media-wenan-richang 根据刚才的采访写一条 40 秒口播，标出待核实信息。` |
+| 查看进度 | `/sf-media-loop 哪些内容还没复盘？下一条卡在哪里？` |
+| 沉淀知识 | `/sf-know-zhishi 把这段摘录整理成概念卡，保留出处，先不写项目应用。` |
+| 经营判断 | `/sf-biz-junshi 分析是否值得增加晚餐时段，先列缺少的经营数据。` |
+
+### 一条内容如何完成复盘
+
+1. **选题与建卡**。选题进入制作后，`sf-media-loop` 分配内容 ID，用状态卡关联脚本、剪辑方案、封面和后续数据。
+2. **制作与发布**。`sf-media-fabu` 准备发布材料。确认实际发布后，再记录平台、时间和待复盘指针。生成发布包不会自动发到平台。
+3. **回填与验证**。提供内容 ID、观察时长和平台数据，交给 `sf-media-review`。写回经验、更新状态卡并清除指针后，才算闭环。
+
+待复盘内容有 1–2 条时会提醒。达到 3 条后暂停发号和推进新内容，先复盘到不足 3 条。缺少指针请回到发布流程补齐记录。详见[待复盘说明](templates/project/output/review_pending/_README.md)。
+
+## 技能目录
+
+共 32 个技能。拿不准用哪个时，从 [sf](skills/sf/SKILL.md) 开始。点击名称可查看具体输入、步骤和输出。
+
+### 项目与知识
+
+- [sf](skills/sf/SKILL.md) · 选择合适的技能
+- [sf-core-info](skills/sf-core-info/SKILL.md) · 建档、关联项目与更新资料
+- [sf-know-zhishi](skills/sf-know-zhishi/SKILL.md) · 整理来源与概念卡
+
+### 选题与采访
+
+- [sf-media-xuanti](skills/sf-media-xuanti/SKILL.md) · 日常选题
+- [sf-media-xuanti-juzhen](skills/sf-media-xuanti-juzhen/SKILL.md) · 多维选题矩阵
+- [sf-media-biandao](skills/sf-media-biandao/SKILL.md) · 综合采访
+- [sf-media-biandao-gushi](skills/sf-media-biandao-gushi/SKILL.md) · 人物故事采访
+- [sf-media-biandao-wenan](skills/sf-media-biandao-wenan/SKILL.md) · 产品卖点采访
+
+### 写作与分析
+
+- [sf-media-wenan-renshe](skills/sf-media-wenan-renshe/SKILL.md) · 人物故事口播
+- [sf-media-wenan-richang](skills/sf-media-wenan-richang/SKILL.md) · 日常与产品口播
+- [sf-media-xhs](skills/sf-media-xhs/SKILL.md) · 小红书笔记
+- [sf-media-zhibo](skills/sf-media-zhibo/SKILL.md) · 直播脚本
+- [sf-media-chaijie](skills/sf-media-chaijie/SKILL.md) · 分析参考作品
+- [sf-media-fangxie](skills/sf-media-fangxie/SKILL.md) · 借鉴结构进行原创改写
+
+### 制作与复盘
+
+- [sf-media-loop](skills/sf-media-loop/SKILL.md) · 内容编号与进度
+- [sf-media-jianji](skills/sf-media-jianji/SKILL.md) · 剪辑计划、字幕与素材清单
+- [sf-media-fengmian](skills/sf-media-fengmian/SKILL.md) · 封面标题与排版
+- [sf-media-fabu](skills/sf-media-fabu/SKILL.md) · 发布检查与归档
+- [sf-media-review](skills/sf-media-review/SKILL.md) · 发布数据与经验回填
+
+### 客户运营
+
+- [sf-siyu-jieda](skills/sf-siyu-jieda/SKILL.md) · 咨询接待
+- [sf-siyu-huashu](skills/sf-siyu-huashu/SKILL.md) · 成交沟通
+- [sf-siyu-fuma](skills/sf-siyu-fuma/SKILL.md) · 复购与转介绍
+- [sf-siyu-pyq](skills/sf-siyu-pyq/SKILL.md) · 朋友圈文案
+- [sf-siyu-sop](skills/sf-siyu-sop/SKILL.md) · 运营流程
+- [sf-siyu-fupan](skills/sf-siyu-fupan/SKILL.md) · 客户转化复盘
+
+### 商业与设计
+
+- [sf-biz-junshi](skills/sf-biz-junshi/SKILL.md) · 经营诊断
+- [sf-biz-brand](skills/sf-biz-brand/SKILL.md) · 品牌定位与表达
+- [sf-design](skills/sf-design/SKILL.md) · 选择设计方向
+- [sf-design-logo](skills/sf-design-logo/SKILL.md) · 品牌标识
+- [sf-design-icon](skills/sf-design-icon/SKILL.md) · 图标体系
+- [sf-design-graphic](skills/sf-design-graphic/SKILL.md) · 平面物料
+- [sf-design-interior](skills/sf-design-interior/SKILL.md) · 室内空间设计
+
+## 命令行
+
+喜欢用终端的用户可以在引擎根目录运行以下命令。工具使用 Python 3 标准库。路径相对于引擎根目录解析，含空格时请加引号。
+
+**新建工作空间和第一个项目**
 
 ```bash
 python3 tools/workspace.py init ../sourcefire-workspace
-python3 tools/workspace.py create 社区面馆 --parent ../sourcefire-workspace/projects
+python3 tools/workspace.py create "社区面馆" --parent ../sourcefire-workspace/projects
 python3 tools/workspace.py check
 ```
 
-使用 `select 项目名` 切换。旧版标准 projects_root 使用 `upgrade` 升级配置并补齐缺少的顶层目录。自定义集合与旧知识库迁移见 [目录与迁移](STRUCTURE.md)。仅复制技能时仍需打开引擎才能访问模板。
+**关联已有工作空间并切换项目**
 
-## 试一下
-
-```text
-/sf 我开了家社区小面馆，想做短视频引流，不知道从哪开始
-```
-`/sf` 会把你分诊到 `sf-core-info`（先把你这家店建成档案）→ `sf-media-xuanti`（出带钩子的选题）→ `sf-media-wenan-*`（写能直接念的口播）…… 一路带到发布和复盘。
-
-单个技能也能直接点名用：
-
-```text
-/sf-media-wenan-richang 帮我写条揭秘型口播：外卖轻食到底有多少隐形热量
+```bash
+python3 tools/workspace.py link ../sourcefire-workspace
+python3 tools/workspace.py select "社区面馆"
+python3 tools/workspace.py check
 ```
 
----
+`link` 接收包含 `projects/` 的工作空间目录。`select` 接收当前集合里的项目文件夹名。切换项目会清除上一个账号的选择。每个工作空间独立记住自己的选择。
 
-## 快速上手
+## 迁移与备份
 
-1. 首次使用按上面的提示关联项目。已有有效关联时沿用当前项目。
-2. **调用技能**：`/sf-media-wenan-richang 帮我写条揭秘型选题：[贴想法]` 或先用 `/sf` 主入口分诊。
-3. 技能会自动读取**当前项目的人设+口播规则+合规红线**，参考**两级知识库**（项目内中立理论 + 项目过往文案），对照红线自查后再创作。
+- **升级旧版**。备份后，标准布局可执行 `python3 tools/workspace.py upgrade`。它更新配置并补齐缺失的工作空间结构。旧版共享知识和经营资料需要先确认归属，再放入相应项目。详见[迁移说明](STRUCTURE.md)。
+- **换电脑**。复制工作空间时包含隐藏的 `.sf/`，保留相对符号链接。重新下载引擎，执行 `link` 和 `check`。如果以前指定过外部项目集合，另行备份该目录并核对路径。
+- **交接单个项目**。复制整个项目目录到目标工作空间的 `projects/`，核对授权范围及外部素材链接，再用 `select` 选中。无需交付其他客户的资料。
+- **找不到项目**。先确认打开了正确的工作空间，再检查项目根目录是否有 `project-info.md` 或旧版 `项目信息.md`。不要在同名目录重复初始化。
 
-> 不确定用哪个技能？直接用 `/sf`，一句话说清意图，自动分诊。
+## 吉祥物 BYTE
 
----
+<img src="docs/images/byte/companion.gif" width="144" alt="BYTE 眨着眼睛，尾巴上的火苗轻轻跳动">
 
-## 跨平台接入（Claude / ChatGPT / Codex / Grok / WorkBuddy）
+BYTE 是 SourceFire 的像素向导。它指向 `/sf`，提醒你从一个具体问题开始。尾巴上的火种代表每次实践留下的经验。把它写进项目，下一次就能接着用。
 
-目标：**不管用哪个工具打开这个文件夹，读到的信息都一样。** 实现方式是一个中立前门 `AGENTS.md` + 各平台一个 3 行薄壳指回它。
+![BYTE 的六个动作，常驻、欢迎、指引、思考、学习和完成](docs/images/byte/preview.png)
 
-**谁会自动读、谁要你开一句口：**
+| 素材 | 下载 |
+| --- | --- |
+| 常驻 | [透明 PNG](docs/images/byte/idle.png) · [SVG](docs/images/byte/idle.svg) · [动图](docs/images/byte/companion.gif) |
+| 指引 | [透明 PNG](docs/images/byte/guide.png) · [SVG](docs/images/byte/guide.svg) · [启动横幅](docs/images/byte/start.gif) |
 
-| 平台 | 入口 | 开场 |
-| --- | --- | --- |
-| Claude / Claude Code | 自动读 `CLAUDE.md` | 无需，直接用 |
-| Codex（OpenAI） | 自动读 `AGENTS.md` | 无需，直接用 |
-| Grok | 把 `skills/*` 装进 `~/.grok/skills` | 开场贴：**先读 AGENTS.md，再按它说的做** |
-| ChatGPT（网页/App） | 不自动读 | 开场贴：**先读 AGENTS.md，再按它说的做** |
-| WorkBuddy | 把 `skills/*` 装进 `~/.workbuddy/skills`（或上传技能包） | 同上；或把这句写进 WorkBuddy 后台系统提示词 |
+## 维护与许可
 
-> 诚实提醒：消费版 ChatGPT 和 WorkBuddy **打开文件夹不会自动去找入口文件**——这是它们的机制限制，不是没配好。只要开场那一句（或后台配置）让它先读 `AGENTS.md`，后面就和 Claude 拿到同一套规则、同一套技能了。
->
-> 技能分发没有中间层：四个工具都原生读 `skills/<名字>/SKILL.md`，直接把 `skills/` 随工作区一起发、或拷进各工具的技能目录即可。
+技能逻辑维护在 `skills/<技能名>/SKILL.md`。入口和资料边界见 [AGENTS.md](AGENTS.md) 与 [SOURCE_OF_TRUTH.md](SOURCE_OF_TRUTH.md)。
 
----
+运行 `python3 tools/test_workspace.py` 可在临时目录验证工作空间操作。运行 `python3 tools/build-workbuddy-package.py` 可在 `dist/` 生成 WorkBuddy 技能包。使用整包时从 `/sf` 进入，创建本地项目仍需访问引擎模板。
 
-## 目录结构
-
-引擎仅维护 skills、templates、tools 和文档。工作空间只组织项目。每个项目独立保存 profile、knowledge、methods、management、assets 和 archive。个人参考资料可留空。项目资料仅在当前项目内使用。
-
-## 内容生产流水线（闭环）
-
-```
-① 建项目  sf-core-info（核心-信息收集：立项 + 中途变动改项目信息都用它）
-② 选题    sf-media-xuanti     ← 调用 concepts反常识 + 爆款规律 + 受众痛点
-       │ sf-media-xuanti-juzhen（新账号冷启动·赛道铺量）
-③ 建卡    sf-media-loop        内容ID / 状态卡 / 产物路径
-④ 问素材  sf-media-biandao / -gushi / -wenan
-⑤ 成文案  sf-media-wenan-renshe / -richang / sf-media-xhs / sf-siyu-pyq / sf-media-fangxie
-⑥ 后期    sf-media-jianji（剪辑） / sf-media-fengmian（封面）
-⑦ 发布    sf-media-fabu（发布包/检查/归档）     直播：sf-media-zhibo
-⑧ 复盘    sf-media-review  → 数据回填 → sf-media-loop 写回分发 → 系统越用越准 🔄
-
-战略层旁路：sf-biz-junshi（商业模式会诊）/ sf-biz-brand（品牌内核提炼），不写文案不出选题
-私域线：sf-siyu-jieda（接待）→ sf-siyu-huashu（成交）→ sf-siyu-fuma（复购转介绍）/ sf-siyu-sop（运营SOP）/ sf-siyu-fupan（私域复盘）
-设计线：sf-design（分诊）→ sf-design-logo / -icon / -graphic / -interior
-```
-
----
-
-## 技能速查表
-
-| 技能 | 作用 | 分组 |
-|------|------|------|
-| `/sf` | 主入口·一句话分诊到对应技能 | 路由 |
-| `/sf-core-info` | 核心-信息收集：立项初期及中途任何变动改项目信息都用它 | 核心 |
-| `/sf-media-xuanti` | 日常选题（7字段，必带反常识张力） | 自媒体 |
-| `/sf-media-xuanti-juzhen` | 选题矩阵（8维度×7层级，100-240条铺赛道） | 自媒体 |
-| `/sf-media-loop` | 内容生产闭环管理（内容ID/状态卡） | 自媒体 |
-| `/sf-media-biandao` | 编导提问稿·统一版 | 自媒体 |
-| `/sf-media-biandao-gushi` | 编导·故事版（建信任） | 自媒体 |
-| `/sf-media-biandao-wenan` | 编导·卖点版（促转化） | 自媒体 |
-| `/sf-media-wenan-renshe` | 写文案·人设版（六段式口播） | 自媒体 |
-| `/sf-media-wenan-richang` | 写文案·日常版（20脚本+15开头） | 自媒体 |
-| `/sf-media-xhs` | 小红书图文（850字+排版+互动） | 自媒体 |
-| `/sf-media-fangxie` | 文案仿写（拆解+按项目人设仿写） | 自媒体 |
-| `/sf-media-chaijie` | 爆款拆解（通用结构入库，不仿写） | 自媒体 |
-| `/sf-media-jianji` | 自动剪辑（时间轴/字幕/B-roll/剪映执行清单） | 自媒体 |
-| `/sf-media-fengmian` | 自动做封面（A/B版+出图提示词） | 自媒体 |
-| `/sf-media-fabu` | 发布包+发布前检查+归档 | 自媒体 |
-| `/sf-media-review` | 发布后数据回填+复盘写回项目记忆 | 自媒体 |
-| `/sf-media-zhibo` | 直播整场口播+应对锦囊 | 自媒体 |
-| `/sf-siyu-jieda` | 私域·新客接待（加微破冰建信任） | 私域 |
-| `/sf-siyu-huashu` | 私域·成交话术（异议处理+促单） | 私域 |
-| `/sf-siyu-fuma` | 私域·复购与转介绍 | 私域 |
-| `/sf-siyu-pyq` | 朋友圈文案（真人口语·私域） | 私域 |
-| `/sf-siyu-sop` | 私域·运营SOP与会员运营 | 私域 |
-| `/sf-siyu-fupan` | 私域·复盘（加粉成本/转化/复购/流失） | 私域 |
-| `/sf-biz-junshi` | 创业军师·商业模式会诊 | 商业 |
-| `/sf-biz-brand` | 品牌内核与表达提炼（主张/slogan/文化墙） | 商业 |
-| `/sf-know-zhishi` | 知识点沉淀（炼概念卡） | 知识 |
-| `/sf-design` | 设计子入口·分诊 | 设计 |
-| `/sf-design-logo` | 品牌Logo/标识概念+生成提示词 | 设计 |
-| `/sf-design-icon` | 功能图标集与图标系统 | 设计 |
-| `/sf-design-graphic` | 平面设计/物料/文化墙 | 设计 |
-| `/sf-design-interior` | 室内空间设计与三维出图 | 设计 |
-
----
-
-## 新增项目
-
-直接说 `/sf 在 ~/工作资料/项目 下新建「街角咖啡」并关联`。按提示补充项目资料和合规要求，再把过往文案放入项目内的 `knowledge/`。真实资料始终放在引擎外。
-
----
-
-## 新增/修改技能
-
-**只在 `skills/<技能名>/SKILL.md` 里写长逻辑**（真源唯一）。各工具原生读 `skills/<名字>/SKILL.md`，没有中间指针层——改技能只改这一处。
-平台级入口（`CLAUDE.md`/`CHATGPT.md`/`WORKBUDDY.md` + `AGENTS.md` 里的 host 表）是跨平台契约——新增平台只加一个 3 行薄壳指回 `AGENTS.md`，绝不另写一套规则。
-
-详细权威顺序与公私边界见 `SOURCE_OF_TRUTH.md`；Agent 工作规则见 `AGENTS.md`；更详细的系统地图见 `STRUCTURE.md`。
-
----
-
-## 贡献 & 反馈
-
-欢迎 issue / PR。技能的长逻辑只改 `skills/<名字>/SKILL.md`，不要提交个人知识库或工作区资料（见 `AGENTS.md` 的「Knowledge Write Rule」）。
-
-## License
-
-Apache License 2.0 · © 2026 SourceFire. 见 [`LICENSE`](LICENSE)。
+[Apache License 2.0](LICENSE)

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+<title>SourceFire · 小火种</title>
+<g stroke="#202d40" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+<path d="M229 140V86" fill="none"/>
+<path fill="#ff652c" d="M229 109C185 109 184 72 204 52Q205 66 214 68Q239 46 223 18Q259 30 257 68L268 55Q280 105 229 109Z"/>
+<path fill="#ffcf58" stroke="none" d="M227 103Q202 92 226 75L239 57Q260 92 227 103"/>
+<g fill="#fff">
+<path d="M156 414Q126 424 120 454Q118 474 146 474H199Q216 467 215 442L208 417Z"/>
+<path d="M250 422L256 453Q261 474 277 474H333Q356 466 340 438Q332 424 304 414Z"/>
+<path d="M128 323Q85 327 79 373Q75 416 112 416Q134 415 147 383L167 352Z"/>
+<path d="M311 339Q362 356 385 300L423 312Q414 409 317 401Z"/>
+</g>
+<path d="M153 318Q111 364 128 415Q145 444 229 444Q311 444 332 407Q345 361 310 319" fill="#ff702e"/>
+<path d="M142 387Q196 433 324 393Q319 437 223 439Q144 437 142 387" fill="#f34b25" stroke="none"/>
+<path d="M188 381L171 391L188 401M271 381L288 391L271 401M240 370L218 412" fill="none" stroke="#fff" stroke-width="9"/>
+<rect x="44" y="199" width="370" height="85" rx="29" fill="#ff742e"/>
+<rect x="71" y="123" width="316" height="218" rx="86" fill="#fff"/>
+<path d="M83 252Q103 318 229 317Q353 319 377 252Q372 336 292 336H169Q85 336 83 252" fill="#dce6ee" stroke="none"/>
+<rect x="97" y="157" width="264" height="143" rx="62" fill="#202d40"/>
+<path d="M120 211Q137 168 180 175" stroke="#425069" stroke-width="8" fill="none"/>
+<g fill="#82f4df" stroke="none"><rect x="159" y="202" width="25" height="47" rx="13"/><rect x="274" y="202" width="25" height="47" rx="13"/></g>
+<path d="M210 253Q229 274 248 253" fill="none" stroke="#fff" stroke-width="8"/>
+<path d="M377 318Q359 301 362 280Q365 258 380 267L389 279L390 235Q391 214 409 223L414 252L425 221Q440 206 449 225L443 258Q460 233 472 248Q479 260 460 285Q465 317 425 333Q395 340 377 318Z" fill="#fff"/>
+<path d="M389 279Q417 277 411 302" stroke-width="7" fill="none"/>
+<path d="M416 185L428 161M454 198L474 179" stroke="#ff702e"/>
+</g></svg>
