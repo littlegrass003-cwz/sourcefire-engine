@@ -18,20 +18,20 @@ The source of truth for skill logic is always `skills/*/SKILL.md`. Distribution 
 
 ## Start Here
 
-**调用前先检查项目关联**。先定位用户打开的框架根目录（含 AGENTS.md 和 skills/sf/），读取其 `.sf/config.json`，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节检查并复用当前项目，再执行本技能。已配置项目集合但未选中项目时，优先从该集合选择。没有集合时询问已有项目地址或新建位置和名称。仅执行该节，不触发建档访谈。
+**工作区检查**：先定位用户打开的框架，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节解析 `.sf/config.json`。仅按任务需要关联项目，不自动访谈。个人知识与方法为可选参考，未提供时用用户材料和基本流程，禁止假称读过资料。
 
 Before doing project work:
 
 1. Read `SOURCE_OF_TRUTH.md`.
-2. Resolve `<PROJECTS_ROOT>` from `projects_root` and select `active_project` using the project association rules above.
+2. Resolve `<PROJECTS_ROOT>` from `workspace_root/projects` or the explicit `projects_root` override and select `active_project` using the project association rules above.
 3. Read the active project's `project-info.md`, `compliance.md`, `review.md`, account persona files, and relevant output indexes.
 4. Read the relevant `skills/*/SKILL.md` before applying an `sf-*` workflow.
 
 ## Project Roles
 
 - `<PROJECTS_ROOT>/<项目>/`: each real project (one folder per account/store/IP). **Private — external, never shipped publicly.** Each holds its own 项目信息 / 口播规则 / 合规红线 / 复盘 and account files. Treat every real project as confidential; read that project's own `compliance.md` for its specific compliance rules.
-- `projects/_template/`: the empty, reusable template (the only project-layer item that ships publicly). Copy it to start a new project.
-- `knowledge/`: global, de-identified knowledge base — neutral concept cards + reference libraries, open-sourceable.
+- `templates/project/`: the empty, reusable template (the only project-layer item that ships publicly). Copy it to start a new project.
+- `knowledge/`: private workspace knowledge, external to this repository.
 - `skills/`: source of truth for all sf skills.
 - `CLAUDE.md`, `CHATGPT.md`, `WORKBUDDY.md`: thin per-host entry shims that redirect to this file. No logic of their own.
 
@@ -47,14 +47,14 @@ When creating public materials, replace real projects with fake demo names and f
 
 ## Knowledge Write Rule (prevents polluting the global knowledge base)
 
-The global knowledge base (`knowledge/concepts/`, `books/`, `reference/`) is **neutral, reusable ammunition — fully open-sourceable**. It must stay that way. Binding rules for any skill or action that writes into it:
+The global knowledge base (`knowledge/concepts/`, `books/`, `reference/`) is **neutral, user-owned and private**. It must stay that way. Binding rules for any skill or action that writes into it:
 
 1. **Global cards describe the source material only** (a book's / article's idea, mechanism, counter-intuitive point). They must **never** contain a real project name, account name, client name, brand name, price, or any project-specific landing detail.
 2. **Direction is always global → project, never the reverse.** First distill a neutral global concept card. Then, if the user wants it applied to a specific business, generate a **project-specific** card and write it into `<PROJECTS_ROOT>/<项目>/knowledge/` — never fold that landing content back into the global card.
 3. The two-step is user-led: after writing the neutral card, **ask** whether to land it onto a specific project; only on confirmation write the project version. (See `skills/sf-know-zhishi/SKILL.md`.)
 4. Global concept cards carry **no "可用于哪些项目" field**. Project fit lives in the project layer, not the global card.
 
-Rationale: the global base is what gets open-sourced and shared; project bases are each business's private adaptation. Mixing project specifics into global cards is exactly what makes the framework leak private data and stop being reusable.
+Rationale: the workspace library can inform multiple projects; project bases are each business's private adaptation. Mixing project specifics into global cards is exactly what makes the framework leak private data and stop being reusable.
 
 ## Content Workflow
 
@@ -62,7 +62,7 @@ Use the `sf` workflow as the route:
 
 - `sf-core-info`: core info collection — every project's starting point and the entry for updating project info whenever it changes
 - `sf-media-loop`: manage content IDs, status cards, workflow bottlenecks, artifact paths, and review write-back routing
-- `sf-media-xuanti`: generate topics with required counter-intuition
+- `sf-media-xuanti`: generate topics with evidence-based angles
 - `sf-media-xuanti-juzhen`: generate a track-level topic matrix (8 dimensions × 7 need-levels)
 - `sf-media-biandao` / `-gushi` / `-wenan`: generate interview prompts (unified / story / selling-point)
 - `sf-media-wenan-renshe`: write persona/story oral scripts
@@ -104,5 +104,3 @@ The purpose is to prevent the loop from degrading into write-only output. Every 
 Long-form skill logic belongs in `skills/*/SKILL.md` — the single source of truth. Hosts read these files directly (copy `skills/*` into the host's skills directory, or open this workspace folder); there is no bridge/pointer layer to keep in sync.
 
 The per-host entry shims (`CLAUDE.md`, `CHATGPT.md`, `WORKBUDDY.md`) and the host table under "Universal Front Door" are the cross-platform contract: any new host gets a 3-line shim that redirects here, never its own copy of the rules. Keep the host table in sync with the shims that exist.
-
-全局知识库兼容旧目录。框架内没有 `knowledge/` 时使用已有的 `知识库/`，不另建副本。项目专属知识始终留在外部项目中。

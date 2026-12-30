@@ -4,7 +4,7 @@ description: SF 内容操盘系统主入口。不确定用哪个技能时用它�
 source_of_truth: skills/sf/SKILL.md
 ---
 
-> **调用前先检查项目关联**。先定位用户打开的框架根目录（含 AGENTS.md 和 skills/sf/），读取其 `.sf/config.json`，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节检查并复用当前项目，再执行本技能。未关联就询问已有项目地址或新建位置和名称，已提供则直接处理。仅执行该节，不触发建档访谈。
+> **工作区检查**：先定位用户打开的框架，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节解析 `.sf/config.json`。仅按任务需要关联项目，不自动访谈。个人知识与方法为可选参考，未提供时用用户材料和基本流程，禁止假称读过资料。
 
 # sf
 
@@ -155,7 +155,7 @@ source_of_truth: skills/sf/SKILL.md
 - **📚 know（知识，1个）**：sf-know-zhishi
 - **⚙️ core（核心·信息收集，1个）**：sf-core-info
 - **项目**：`<PROJECTS_ROOT>/<项目>/`（每个账号/门店/IP 一个文件夹，各自的人设/商业/合规档案）。有哪些项目看该目录；新项目用 `/sf-core-info` 建档。
-- **知识库**：`knowledge/concepts/`(概念卡) + `books/`(学科地图+书单) + `reference/`(breakdown/模板库)
+- **知识库**：`<WORKSPACE_ROOT>/knowledge/concepts/`(概念卡) + `books/`(学科地图+书单) + `reference/`(breakdown/模板库)
 
 ## 限制
 - 只分诊+衔接，不代替具体技能做深度创作。

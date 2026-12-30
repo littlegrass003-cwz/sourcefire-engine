@@ -5,7 +5,7 @@ description: |
 source_of_truth: skills/sf-media-fangxie/SKILL.md
 ---
 
-> **调用前先检查项目关联**。先定位用户打开的框架根目录（含 AGENTS.md 和 skills/sf/），读取其 `.sf/config.json`，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节检查并复用当前项目，再执行本技能。未关联就询问已有项目地址或新建位置和名称，已提供则直接处理。仅执行该节，不触发建档访谈。
+> **工作区检查**：先定位用户打开的框架，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节解析 `.sf/config.json`。仅按任务需要关联项目，不自动访谈。个人知识与方法为可选参考，未提供时用用户材料和基本流程，禁止假称读过资料。
 
 # sf-media-fangxie
 
@@ -32,8 +32,8 @@ source_of_truth: skills/sf-media-fangxie/SKILL.md
    - `past-copy/` —— 对齐本账号语气的关键，仿写语气要向这些靠拢
    - `viral-reference/` —— 对标素材
    - `assets/` —— 真实案例/故事/数据，作为原创内容的原料
-4. **参考全局模版弹药** `knowledge/reference/`（按需）：
-   - 核心是「文案结构模版库」361 个文案结构模版。正确用法：先读 `knowledge/reference/aidemeng/索引.md`，按目标/结构挑中合适模版，记下「类别+模版名」，再到对应文件用 `## 模版名` 读取完整说明。切勿整文件通读。模版是参考不是模具，有更贴项目的写法优先用自己的，写完看不出模板痕迹。
+4. **参考全局模版弹药** `<WORKSPACE_ROOT>/knowledge/reference/`（按需）：
+   - 核心是「文案结构模版库」361 个文案结构模版。正确用法：先读 `<WORKSPACE_ROOT>/knowledge/reference/aidemeng/索引.md`，按目标/结构挑中合适模版，记下「类别+模版名」，再到对应文件用 `## 模版名` 读取完整说明。切勿整文件通读。模版是参考不是模具，有更贴项目的写法优先用自己的，写完看不出模板痕迹。
 5. **对照合规** `<PROJECTS_ROOT>/项目X/compliance.md` 自查，规避违规词。
 6. **参考复盘** `<PROJECTS_ROOT>/项目X/review.md`，优先复用已验证有效的套路。
 7. **找不到项目信息时**：再向用户询问身份标签、目标受众、核心价值主张，不要凭空虚构。

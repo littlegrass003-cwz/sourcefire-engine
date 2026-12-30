@@ -6,9 +6,8 @@
 .DS_Store
 *.swp
 
-# 只保留公开模板，兼容旧目录
+# 防止误提交旧版项目目录
 /projects/*
-!/projects/_template/
 /项目/*
 /knowledge.zip
 
@@ -32,7 +31,15 @@ dist/
 20[0-9][0-9]-[0-1][0-9]-[0-3][0-9].md
 
 # ---- 私有二进制 / 原始素材 ----
-# 注意：aidemeng 的衍生 Markdown 模版库是公开的；
-# 只有原始表格 _source.xlsx 留本地。
 *.docx
 *.xlsx
+
+# User-owned workspace data
+/knowledge/
+/知识库/
+/profile/
+/methods/
+/management/
+/assets/
+/archive/
+/sourcefire-workspace/

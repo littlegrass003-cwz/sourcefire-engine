@@ -5,7 +5,7 @@ description: |
 source_of_truth: skills/sf-know-zhishi/SKILL.md
 ---
 
-> **调用前先检查项目关联**。先定位用户打开的框架根目录（含 AGENTS.md 和 skills/sf/），读取其 `.sf/config.json`，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节检查并复用当前项目，再执行本技能。未关联就询问已有项目地址或新建位置和名称，已提供则直接处理。仅执行该节，不触发建档访谈。
+> **工作区检查**：先定位用户打开的框架，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节解析 `.sf/config.json`。仅按任务需要关联项目，不自动访谈。个人知识与方法为可选参考，未提供时用用户材料和基本流程，禁止假称读过资料。
 
 # sf-know-zhishi
 
@@ -19,11 +19,11 @@ source_of_truth: skills/sf-know-zhishi/SKILL.md
 ## ⭐ 核心铁律：全局卡永远中立
 - **全局概念卡只讲内容本身**（书/文章的观点、机制、反直觉点），**不绑任何项目、不出现任何真实客户名/账号名/品牌名**。
 - "这张卡怎么落地到某个具体生意"**不写进全局卡**——那是项目的事（见下方两步交互）。
-- 全局知识库 = 可无限开源的通用弹药；项目知识库 = 各商家按自己情况改的落地内容。方向永远是**全局 → 向项目发散**，不能反着把项目私货写回全局。
+- 全局知识库 = 用户私有的中立知识；项目知识库 = 各商家按自己情况改的落地内容。方向永远是**全局 → 向项目发散**，不能反着把项目私货写回全局。
 
 ## 两步交互（产品化的核心）
 **第一步·炼中立全局卡**
-把书/摘录炼成原子化概念卡，存入全局 `knowledge/concepts/`（整本书多卡时在 `knowledge/books/《书名》.md` 放索引）。卡里零项目痕迹。
+把书/摘录炼成原子化概念卡，存入全局 `<WORKSPACE_ROOT>/knowledge/concepts/`（整本书多卡时在 `<WORKSPACE_ROOT>/knowledge/books/《书名》.md` 放索引）。卡里零项目痕迹。
 
 **第二步·主动问是否落地**
 炼完后主动问用户：
@@ -49,8 +49,8 @@ source_of_truth: skills/sf-know-zhishi/SKILL.md
 > 注意：格式里**没有"可用于哪些项目"这一项**——全局卡不绑项目。
 
 ## 两种模式
-- **A 整本书**：通读 → 拆 N 个原子化知识点 → 每个一张卡 → 存 `knowledge/concepts/`，在 `knowledge/books/《书名》.md` 放索引（>30 个时按主题分文件夹）。更新 `knowledge/INDEX.md` 加行。
-- **B 零散摘录**：提炼 1 张卡 + 反推出处（标依据，不确定标"待考证"）→ 存 `knowledge/concepts/`，更新 INDEX。
+- **A 整本书**：通读 → 拆 N 个原子化知识点 → 每个一张卡 → 存 `<WORKSPACE_ROOT>/knowledge/concepts/`，在 `<WORKSPACE_ROOT>/knowledge/books/《书名》.md` 放索引（>30 个时按主题分文件夹）。更新 `<WORKSPACE_ROOT>/knowledge/INDEX.md` 加行。
+- **B 零散摘录**：提炼 1 张卡 + 反推出处（标依据，不确定标"待考证"）→ 存 `<WORKSPACE_ROOT>/knowledge/concepts/`，更新 INDEX。
 
 ## 归档前必做
 确认路径、命名清晰、卡里零项目痕迹；完成后说明：存哪了、几张卡、哪几条选题最值得先拍，并执行第二步的落地询问。
