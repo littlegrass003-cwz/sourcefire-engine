@@ -4,11 +4,13 @@
 
 **让 AI 成为你的项目第二大脑。** 从定位、公域获客到私域成交，把每次复盘的经验留在项目里，供下一次决策参考。
 
+```text
+/sf 我是社区面馆的老板，想让附近上班族午休时来吃面。该怎么做？
+```
+
 ![SourceFire 操作流程：从 /sf 进入，建档定位，开展公域内容和私域跟进，复盘后用项目记录调整下一轮经营](docs/images/byte/workflow.png)
 
-跟着 BYTE 试一次。输入 `/sf`，用一句话说清你想解决的问题，引擎会帮你选择下一步。
-
-[查看流程大图](docs/images/byte/workflow.png) · [获取 BYTE 素材](#吉祥物-byte) · [快速开始](#快速开始) · [日常使用](#日常使用) · [技能目录](#技能目录) · [命令行](#命令行) · [迁移与备份](#迁移与备份)
+[查看流程大图](docs/images/byte/workflow.png) · [快速开始](#快速开始) · [日常使用](#日常使用) · [技能目录](#技能目录) · [命令行](#命令行) · [迁移与备份](#迁移与备份)
 
 > 从旧版升级？请先把仓库内的 `知识库/`、`knowledge/`、旧项目和本地配置备份到仓库外，再更新代码。新版不再随引擎分发知识库。
 
@@ -197,19 +199,6 @@ python3 tools/workspace.py check
 - **换电脑**。复制工作空间时包含隐藏的 `.sf/`，保留相对符号链接。重新下载引擎，执行 `link` 和 `check`。如果以前指定过外部项目集合，另行备份该目录并核对路径。
 - **交接单个项目**。复制整个项目目录到目标工作空间的 `projects/`，核对授权范围及外部素材链接，再用 `select` 选中。无需交付其他客户的资料。
 - **找不到项目**。先确认打开了正确的工作空间，再检查项目根目录是否有 `project-info.md` 或旧版 `项目信息.md`。不要在同名目录重复初始化。
-
-## 吉祥物 BYTE
-
-<img src="docs/images/byte/companion.gif" width="144" alt="BYTE 眨着眼睛，尾巴上的火苗轻轻跳动">
-
-BYTE 是 SourceFire 的像素向导。它指向 `/sf`，提醒你从一个具体问题开始。尾巴上的火种代表每次实践留下的经验。把它写进项目，下一次就能接着用。
-
-![BYTE 的六个动作，常驻、欢迎、指引、思考、学习和完成](docs/images/byte/preview.png)
-
-| 素材 | 下载 |
-| --- | --- |
-| 常驻 | [透明 PNG](docs/images/byte/idle.png) · [SVG](docs/images/byte/idle.svg) · [动图](docs/images/byte/companion.gif) |
-| 指引 | [透明 PNG](docs/images/byte/guide.png) · [SVG](docs/images/byte/guide.svg) · [启动横幅](docs/images/byte/start.gif) |
 
 ## 维护与许可
 
