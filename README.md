@@ -1,7 +1,4 @@
-![SourceFire Engine · 从一个项目开始，在实际业务中无限进化你的第二大脑](docs/images/byte/engine-evolution.gif)
-
-**SourceFire Engine 助力你的业务成为 AI 时代的第二大脑**
-
+![SourceFire Engine · 从你的实际业务开始，无限进化你的第二大脑](docs/images/byte/engine-evolution.gif)
 ![首次建店包含项目定位、建店规划与品牌设计。日常循环包含短视频获客、私域成交、追加数据与复盘决策](docs/images/operating-modes.png)
 
 ```text
