@@ -1,9 +1,9 @@
-# 🔥 SourceFire Framework
+# 🔥 SourceFire Engine
 
-> 一套可跨 **Claude · ChatGPT · Codex · WorkBuddy** 使用的 AI 内容运营技能框架。
+> 一套可跨 **Claude · ChatGPT · Codex · WorkBuddy** 使用的 AI 内容运营技能引擎。
 > 从选题、文案、剪辑、封面、发布，到私域成交、复盘、知识沉淀——一条流水线，30+ 个即装即用的 `sf-` 技能。
 
-框架提供技能、工具与空模板。用户拥有工作区内的知识、方法、业务档案和作品。升级框架不会更新已有项目。
+引擎提供技能、工具与空模板。用户拥有项目内的知识、方法、业务档案和作品。升级引擎不会更新已有项目。
 
 > **从旧版升级前**，先把旧知识库及本地修改备份到仓库外，再拉取新版。详见 [迁移步骤](STRUCTURE.md)。
 
@@ -13,8 +13,8 @@
 
 ```bash
 # 克隆
-git clone https://github.com/littlegrass003-cwz/sourcefire-framework.git
-cd sourcefire-framework
+git clone https://github.com/littlegrass003-cwz/sourcefire-engine.git
+cd sourcefire-engine
 ```
 
 | 工具 | 怎么装 |
@@ -30,9 +30,9 @@ cd sourcefire-framework
 
 ## 首次使用
 
-在 AI 工具中打开框架目录，输入 `/sf`。可以创建工作区、关联已有工作区或先试用。先问工作区存放位置。每次创建项目若没说位置，先问是否沿用当前集合。也可直接说“在 ~/我的工作区/projects 新建社区面馆”。同名目录不会被覆盖。
+在 AI 工具中打开引擎目录，输入 `/sf`。可以创建工作区、关联已有工作区或先试用。先问工作区存放位置。每次创建项目若没说位置，先问是否沿用当前集合。也可直接说“在 ~/我的工作区/projects 新建社区面馆”。同名目录不会被覆盖。
 
-可选命令行工具使用 Python 3。在框架根目录执行，已有工作区把 init 换成 link。
+可选命令行工具使用 Python 3。在引擎根目录执行，已有工作区把 init 换成 link。
 
 ```bash
 python3 tools/workspace.py init ../sourcefire-workspace
@@ -40,7 +40,7 @@ python3 tools/workspace.py create 社区面馆 --parent ../sourcefire-workspace/
 python3 tools/workspace.py check
 ```
 
-使用 `select 项目名` 切换。旧版标准 projects_root 使用 `upgrade` 升级配置并补齐缺少的顶层目录。自定义集合与旧知识库迁移见 [目录与迁移](STRUCTURE.md)。仅复制技能时仍需打开框架才能访问模板。
+使用 `select 项目名` 切换。旧版标准 projects_root 使用 `upgrade` 升级配置并补齐缺少的顶层目录。自定义集合与旧知识库迁移见 [目录与迁移](STRUCTURE.md)。仅复制技能时仍需打开引擎才能访问模板。
 
 ## 试一下
 
@@ -61,7 +61,7 @@ python3 tools/workspace.py check
 
 1. 首次使用按上面的提示关联项目。已有有效关联时沿用当前项目。
 2. **调用技能**：`/sf-media-wenan-richang 帮我写条揭秘型选题：[贴想法]` 或先用 `/sf` 主入口分诊。
-3. 技能会自动读取**当前项目的人设+口播规则+合规红线**，参考**两级知识库**（全局理论 + 项目过往文案），对照红线自查后再创作。
+3. 技能会自动读取**当前项目的人设+口播规则+合规红线**，参考**两级知识库**（项目内中立理论 + 项目过往文案），对照红线自查后再创作。
 
 > 不确定用哪个技能？直接用 `/sf`，一句话说清意图，自动分诊。
 
@@ -89,7 +89,7 @@ python3 tools/workspace.py check
 
 ## 目录结构
 
-框架仅维护 skills、templates、tools 和文档。外部工作区分别保存 profile、knowledge、methods、management、projects、assets 和 archive。个人参考资料可留空。项目资料仅在当前项目内使用。
+引擎仅维护 skills、templates、tools 和文档。工作空间只组织项目。每个项目独立保存 profile、knowledge、methods、management、assets 和 archive。个人参考资料可留空。项目资料仅在当前项目内使用。
 
 ## 内容生产流水线（闭环）
 
@@ -152,7 +152,7 @@ python3 tools/workspace.py check
 
 ## 新增项目
 
-直接说 `/sf 在 ~/工作资料/项目 下新建「街角咖啡」并关联`。按提示补充项目资料和合规要求，再把过往文案放入项目内的 `knowledge/`。真实资料始终放在框架外。
+直接说 `/sf 在 ~/工作资料/项目 下新建「街角咖啡」并关联`。按提示补充项目资料和合规要求，再把过往文案放入项目内的 `knowledge/`。真实资料始终放在引擎外。
 
 ---
 

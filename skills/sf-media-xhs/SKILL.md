@@ -5,7 +5,7 @@ description: |
 source_of_truth: skills/sf-media-xhs/SKILL.md
 ---
 
-> **工作区检查**：先定位用户打开的框架，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节解析 `.sf/config.json`。仅按任务需要关联项目，不自动访谈。个人知识与方法为可选参考，未提供时用用户材料和基本流程，禁止假称读过资料。
+> **工作区检查**：先定位用户打开的框架，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节解析 `.sf/config.json`。仅按任务需要关联项目，不自动访谈。只选用当前项目的知识与方法，未提供时用用户材料和基本流程，禁止假称读过资料。
 
 # sf-media-xhs
 
@@ -18,7 +18,7 @@ source_of_truth: skills/sf-media-xhs/SKILL.md
 
 ## 核心
 - 定位：小红书图文笔记(≠抖音口播)。视频口播用 sf-media-wenan-renshe/richang。
-- 弹药：`<WORKSPACE_ROOT>/knowledge/reference/小红书框架库.md`(30内容框架+20排版+四大原则+字数结构)、concepts。
+- 弹药：`<PROJECT_ROOT>/knowledge/reference/小红书框架库.md`(30内容框架+20排版+四大原则+字数结构)、concepts。
 - 流程：选题分析→挑内容框架→挑排版→按框架+排版创作守四大原则。
 - 硬规则：≤850字(开头100-150/主体500-600/结尾100-150)；开头3行抓人；文末必设互动；**段落格式输出不要无序列表**；真实合规。
 - 输出：【选题分析】(用户/痛点/价值/框架/排版)+【文案正文】。

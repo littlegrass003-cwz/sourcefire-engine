@@ -35,7 +35,15 @@ class WorkspaceTest(unittest.TestCase):
             call("create", "A", "--parent", pool, ok=False)
             call("create", "B", "--parent", pool)
             call("select", "A")
-            self.assertEqual(json.loads(config.read_text())["active_project"], "A")
+            state = workspace / ".sf/workspace.json"
+            self.assertEqual(json.loads(state.read_text())["active_project"], "A")
+            self.assertFalse((workspace / "knowledge").exists())
+            self.assertTrue((pool / "A/knowledge/INDEX.md").exists())
+            second = Path(tmp) / "second"
+            call("init", second)
+            self.assertNotIn("active_project", json.loads((second / ".sf/workspace.json").read_text()))
+            call("link", workspace)
+            self.assertEqual(json.loads(state.read_text())["active_project"], "A")
             config.write_text(json.dumps({"projects_root":str(pool), "language":"zh-CN"}))
             call("upgrade")
             self.assertEqual(json.loads(config.read_text())["language"], "zh-CN")

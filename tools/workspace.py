@@ -32,14 +32,14 @@ def valid(p):
         [p / "project-info.md", *p.glob("*项目信息*.md")])
 
 
-def save(cfg):
-    CONFIG.parent.mkdir(exist_ok=True)
-    if CONFIG.parent.is_symlink() or CONFIG.is_symlink():
+def save(cfg, path=CONFIG):
+    path.parent.mkdir(exist_ok=True)
+    if path.parent.is_symlink() or path.is_symlink():
         raise ValueError("Refusing linked configuration")
-    with tempfile.NamedTemporaryFile(mode="w", dir=CONFIG.parent, delete=False) as f:
+    with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as f:
         json.dump(cfg, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    os.replace(f.name, CONFIG)
+    os.replace(f.name, path)
 
 
 def main():
@@ -49,7 +49,7 @@ def main():
     parser.add_argument("--parent", help="Explicit project collection for create")
     args = parser.parse_args()
     cfg = json.loads(CONFIG.read_text()) if CONFIG.exists() else {}
-    if not isinstance(cfg, dict) or cfg.get("version", 1) not in (1, 2):
+    if not isinstance(cfg, dict) or cfg.get("version", 1) not in (1, 2, 3):
         parser.error("Unknown config format")
     action = args.action
     if action in ("init", "link"):
@@ -68,8 +68,16 @@ def main():
     projects = child(w, "projects")
     if not projects.is_dir():
         parser.error("Missing projects directory")
-    for key in ("profile","methods","knowledge","assets","management","archive"):
-        child(w,key)
+    state = w / ".sf/workspace.json"
+    if state.parent.is_symlink() or state.is_symlink():
+        parser.error("Refusing linked workspace state")
+    fields = ("projects_root", "active_project", "active_account")
+    local = json.loads(state.read_text()) if state.exists() else {}
+    if not isinstance(local, dict) or local.get("version", 3) != 3:
+        parser.error("Unknown workspace state")
+    for key in fields:
+        if key in local:
+            cfg[key] = local[key]
     pool = external(args.parent or cfg.get("projects_root", str(projects)))
     if args.parent and action != "create":
         parser.error("--parent only applies to create")
@@ -114,11 +122,17 @@ def main():
                 else:
                     shutil.copy2(p,dest)
     if action != "check":
-        cfg.update(version=2,workspace_root=os.path.relpath(w, ROOT))
+        cfg.update(version=3,workspace_root=os.path.relpath(w, ROOT))
         if pool == projects:
             cfg.pop("projects_root",None)
         else:
             cfg["projects_root"] = str(pool)
+        local["version"] = 3
+        for key in fields:
+            local.pop(key, None)
+            if key in cfg:
+                local[key] = cfg.pop(key)
+        save(local, state)
         save(cfg)
     print("Workspace:", w, "Projects:",pool)
 

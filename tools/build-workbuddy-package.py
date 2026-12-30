@@ -166,7 +166,7 @@ def build():
 - 个别子技能有附带资料，也拍平在同目录，命名 `references/<技能名>-<文件名>`（如 `references/sf-design-interior-styles.md`）；可执行脚本在 `scripts/`。相关 .md 里已指好路径。
 - **本整包里没有独立的 `/sf-xxx` 命令**——不要让用户去敲 `/sf-media-xuanti` 这类命令；全部通过读取对应 reference 文件来执行。下文路由表里的 `sf-media-xuanti`、`sf-siyu-jieda` 等名字，对应 `references/` 下的同名 `.md`。
 - 各技能提及的项目关联流程请读 `references/sf-core-info.md` 的「项目关联」节。框架目录与本整包分开，需用户授权访问。
-- 若子技能要读 `<PROJECTS_ROOT>/`、`<WORKSPACE_ROOT>/knowledge/` 等工作区资料而当前环境没有，按该子技能说明向用户索取必要信息，别编造。
+- 若子技能要读 `<PROJECTS_ROOT>/`、`<PROJECT_ROOT>/knowledge/` 等工作区资料而当前环境没有，按该子技能说明向用户索取必要信息，别编造。
 
 > **子技能清单（{len(subs)} 个）：** {sublist}
 """
