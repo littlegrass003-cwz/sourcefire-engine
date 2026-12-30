@@ -5,6 +5,8 @@ description: |
 source_of_truth: skills/sf-media-wenan-renshe/SKILL.md
 ---
 
+> **调用前先检查项目关联**。先定位用户打开的框架根目录（含 AGENTS.md 和 skills/sf/），读取其 `.sf/config.json`，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节检查并复用当前项目，再执行本技能。未关联就询问已有项目地址或新建位置和名称，已提供则直接处理。仅执行该节，不触发建档访谈。
+
 # sf-media-wenan-renshe
 
 > This file is the project-level source of truth for this sf skill. Historical notes below that mention `_prompts源` or `save_skill` are legacy context only. Maintain long-form logic here.
@@ -16,7 +18,7 @@ source_of_truth: skills/sf-media-wenan-renshe/SKILL.md
 ## 核心
 - 定位：人设/故事向口播(创始人/IP人物片)。日常型内容用 sf-media-wenan-richang。
 - 读项目：人设信息 / 过往文案(语气样本) / 素材库 / 口播规则.md(优先) / 合规红线 + 弹药(脚本模型库故事类模型1/2/18、concepts)。可接 sf-media-biandao 素材。
-- 结构卡壳时(可选)：可读 `知识库/reference/aidemeng/索引.md` 找人设类结构参考——但模版是参谋不是模具，人物故事优先顺着真实素材走，别为套模板牺牲真实感，写完看不出模板痕迹。
+- 结构卡壳时(可选)：可读 `knowledge/reference/aidemeng/索引.md` 找人设类结构参考——但模版是参谋不是模具，人物故事优先顺着真实素材走，别为套模板牺牲真实感，写完看不出模板痕迹。
 - 六段式结构：经历转折→项目初衷→产品特色→客户连接→真实细节→现状展望。
 - 开头铁律：不打招呼、3秒切入，可用脚本模型库15开头公式(身份反转/现实打脸/直接结果)。
 - 口语化语气规则(缩略/语气词/节奏/情感/互动/转折/数字感/结尾呼应)。

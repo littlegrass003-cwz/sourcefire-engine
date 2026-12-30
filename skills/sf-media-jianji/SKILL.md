@@ -5,6 +5,8 @@ description: |
   触发方式：/sf-media-jianji、/剪辑重排、「帮我剪辑这个稿子」「把这个逐字稿剪一下」「重新排一下顺序」「哪些可以剪掉」
 ---
 
+> **调用前先检查项目关联**。先定位用户打开的框架根目录（含 AGENTS.md 和 skills/sf/），读取其 `.sf/config.json`，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节检查并复用当前项目，再执行本技能。未关联就询问已有项目地址或新建位置和名称，已提供则直接处理。仅执行该节，不触发建档访谈。
+
 # sf-media-jianji — 口播原片剪辑重排
 
 **版本**：v2.0
@@ -18,9 +20,9 @@ description: |
 
 必须读取：
 
-- `项目/project/<project>/项目信息.md`
-- `项目/project/<project>/合规红线.md`
-- `项目/project/<project>/复盘.md`
+- `<PROJECTS_ROOT>/<project>/project-info.md`
+- `<PROJECTS_ROOT>/<project>/compliance.md`
+- `<PROJECTS_ROOT>/<project>/review.md`
 - 对应账号的人设信息、口播规则、过往内容或过往文案
 - 本次要剪的逐字稿、选题、素材说明
 
@@ -29,7 +31,7 @@ description: |
 - 不编造素材。
 - 不用剪辑制造虚假证据。
 - 不把“医学/健康效果”“成交结果”“客户评价”剪成确定承诺。
-- 严格遵守当前项目的 `合规红线.md`（如健康/食品类不碰治疗、治愈、保证效果等暗示；不使用项目已废弃的旧素材）。每个项目的红线不同，以该项目红线文件为准。
+- 严格遵守当前项目的 `compliance.md`（如健康/食品类不碰治疗、治愈、保证效果等暗示；不使用项目已废弃的旧素材）。每个项目的红线不同，以该项目红线文件为准。
 
 ---
 

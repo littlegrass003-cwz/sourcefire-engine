@@ -3,6 +3,8 @@ name: sf-design
 description: "设计子入口。不确定做哪种设计时用它——分诊到 sf-design-logo(品牌logo/字标/头像/favicon) / sf-design-icon(成套UI功能图标) / sf-design-graphic(海报/菜单/名片/包装/文化墙等平面物料) / sf-design-interior(室内空间设计出图)。还帮判断\"要先想清楚说什么\"时该回 sf-biz-brand。"
 ---
 
+> **调用前先检查项目关联**。先定位用户打开的框架根目录（含 AGENTS.md 和 skills/sf/），读取其 `.sf/config.json`，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节检查并复用当前项目，再执行本技能。未关联就询问已有项目地址或新建位置和名称，已提供则直接处理。仅执行该节，不触发建档访谈。
+
 # sf-design：设计子入口
 
 SF 系统设计领域的分诊入口。用户要做设计但不确定用哪个具体技能时，回 `/sf-design`——你负责**认清要做哪种设计、分诊到对的技能**，并在必要时提醒"得先想清楚要表达什么"。

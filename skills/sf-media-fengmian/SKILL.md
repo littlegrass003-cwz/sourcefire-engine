@@ -4,6 +4,8 @@ description: |
   自动做封面。基于项目档案、账号人设、合规红线、选题和文案，生成短视频/小红书封面方案：封面标题、视觉构图、主图选择、排版规格、A/B测试版本、出图提示词；在用户要求且工具可用时，可进一步生成封面图。
 ---
 
+> **调用前先检查项目关联**。先定位用户打开的框架根目录（含 AGENTS.md 和 skills/sf/），读取其 `.sf/config.json`，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节检查并复用当前项目，再执行本技能。未关联就询问已有项目地址或新建位置和名称，已提供则直接处理。仅执行该节，不触发建档访谈。
+
 # sf-media-fengmian
 
 > This file is the project-level source of truth for this sf skill. Maintain long-form logic here.
@@ -31,16 +33,16 @@ description: |
 
 必须读取：
 
-- `项目/project/<project>/项目信息.md`
-- `项目/project/<project>/合规红线.md`
-- `项目/project/<project>/复盘.md`
+- `<PROJECTS_ROOT>/<project>/project-info.md`
+- `<PROJECTS_ROOT>/<project>/compliance.md`
+- `<PROJECTS_ROOT>/<project>/review.md`
 - 对应账号的人设信息、口播规则、过往内容或过往文案
 - 本次选题、标题、文案或视频内容
 
 可选读取：
 
 - 同账号过往高点击封面/标题规律
-- `知识库/concepts/`
+- `knowledge/concepts/`
 - 平台尺寸要求或用户给的参考封面
 
 ## 输入
@@ -149,16 +151,16 @@ description: |
 
 建议把最终封面方案写入：
 
-- 对应账号 `产出/草稿/`
+- 对应账号 `output/drafts/`
 - 发布后用 `sf-media-review` 记录封面版本和点击表现
 
 高表现封面不能一次就定为规律，至少经过多次复盘后再写入：
 
-- `项目/project/<project>/复盘.md`
+- `<PROJECTS_ROOT>/<project>/review.md`
 - 对应账号过往内容规律
 
 ## 限制
 
 - 不编造真实用户、真实客户、真实数据截图。
 - 不用设计强化不存在的产品效果或案例结果。
-- 严格遵守当前项目的 `合规红线.md`（如健康/食品类不碰治疗、治愈、保证效果等暗示；不使用项目已废弃的旧素材）。每个项目的红线不同，以该项目红线文件为准。
+- 严格遵守当前项目的 `compliance.md`（如健康/食品类不碰治疗、治愈、保证效果等暗示；不使用项目已废弃的旧素材）。每个项目的红线不同，以该项目红线文件为准。

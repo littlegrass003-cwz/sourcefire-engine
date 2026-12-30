@@ -3,6 +3,8 @@ name: sf-design-logo
 description: "品牌Logo与标识的概念设计+生成提示词。为品牌/账号/门店/产品想清楚logo方向(字标/图形标/头像/App图标/favicon的核心创意)，产出:1)2-3个差异化概念方向+理由，2)给AI绘图工具(Midjourney/即梦/Recraft/Ideogram等)或设计师用的精确提示词/brief，3)配色与字体建议。⚠️本技能不假装用手写SVG直接出成品——那只能做示意；真正好看的成品靠图像生成工具或设计师落地。拒绝AI味渐变球/万能飘带/clipart。区别于sf-design-icon(成套功能图标)。"
 ---
 
+> **调用前先检查项目关联**。先定位用户打开的框架根目录（含 AGENTS.md 和 skills/sf/），读取其 `.sf/config.json`，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节检查并复用当前项目，再执行本技能。未关联就询问已有项目地址或新建位置和名称，已提供则直接处理。仅执行该节，不触发建档访谈。
+
 # sf-design-logo · 品牌Logo：概念方向 + 生成提示词
 
 为品牌/账号/门店/产品设计 **logo、字标、头像、App图标、favicon** 的**创意方向**,并产出能直接拿去落地的**生成提示词 / 设计 brief**。

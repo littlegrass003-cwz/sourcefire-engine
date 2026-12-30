@@ -4,6 +4,8 @@ description: |
   发布。用于短视频、小红书图文、直播预热视频或直播切片发布前的最终整理：读取项目档案、账号人设、合规红线、文案、剪辑方案和封面方案，生成平台适配发布包、标题/正文/话题/评论区引导、发布检查清单、归档路径和复盘提醒；用户明确授权并具备可用平台工具时，才尝试辅助实际发布。
 ---
 
+> **调用前先检查项目关联**。先定位用户打开的框架根目录（含 AGENTS.md 和 skills/sf/），读取其 `.sf/config.json`，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节检查并复用当前项目，再执行本技能。未关联就询问已有项目地址或新建位置和名称，已提供则直接处理。仅执行该节，不触发建档访谈。
+
 # sf-media-fabu
 
 > This file is the project-level source of truth for this sf skill. Maintain long-form logic here.
@@ -21,7 +23,7 @@ description: |
 ## 自动边界
 
 - 默认自动产出：发布包、标题、正文、话题、首评、置顶评论建议、发布时间建议、发布检查清单、归档路径、复盘提醒。
-- 可以辅助整理本地文件：把成稿、剪辑方案、封面方案、发布信息归档到对应账号 `产出/已发布/` 或 `产出/草稿/`。
+- 可以辅助整理本地文件：把成稿、剪辑方案、封面方案、发布信息归档到对应账号 `output/published/` 或 `output/drafts/`。
 - 不默认自动登录平台、点击发布、上传文件或修改线上内容。
 - 只有用户明确要求“帮我实际发布/上传”，且当前环境有可用浏览器/API/平台工具、账号状态清楚时，才尝试辅助实际发布。
 
@@ -31,9 +33,9 @@ description: |
 
 必须读取：
 
-- `项目/project/<project>/项目信息.md`
-- `项目/project/<project>/合规红线.md`
-- `项目/project/<project>/复盘.md`
+- `<PROJECTS_ROOT>/<project>/project-info.md`
+- `<PROJECTS_ROOT>/<project>/compliance.md`
+- `<PROJECTS_ROOT>/<project>/review.md`
 - 对应账号的人设信息、口播规则、过往内容或过往文案
 - 本次文案、剪辑方案、封面方案或成片说明
 
@@ -91,7 +93,7 @@ description: |
 - 是否出现项目合规红线
 - 是否泄露真实客户、私域、价格、内部策略或未授权素材
 - 是否有“发布后必须复盘”的记录入口
-- **闭环硬门槛**：发布后将写入 `产出/review_pending/<content-id>.md` 指针；未写指针不算完成，sf-media-loop 下一条会被卡住
+- **闭环硬门槛**：发布后将写入 `output/review_pending/<content-id>.md` 指针；未写指针不算完成，sf-media-loop 下一条会被卡住
 
 ## 输出结构
 
@@ -129,7 +131,7 @@ description: |
    - 草稿保存路径
    - 发布后保存路径
    - 文件命名建议
-   - 需要写入 `复盘.md` 的字段
+   - 需要写入 `review.md` 的字段
 
 6. 【发布后复盘提醒】
    - 什么时候第一次看数据
@@ -140,12 +142,12 @@ description: |
 
 发布前如果仍需修改，建议写入：
 
-- `项目/project/<project>/账号/<account>/产出/草稿/`
+- `<PROJECTS_ROOT>/<project>/账号/<account>/output/drafts/`
 
 发布后必须归档：
 
-- `项目/project/<project>/账号/<account>/产出/已发布/`
-- `项目/project/<project>/复盘.md`
+- `<PROJECTS_ROOT>/<project>/账号/<account>/output/published/`
+- `<PROJECTS_ROOT>/<project>/review.md`
 
 归档文件建议包含：
 
@@ -192,13 +194,13 @@ description: |
 发布动作完成（无论是辅助实际发布，还是生成了发布包并确认已由用户发布）后，**必须**创建以下指针文件：
 
 ```text
-项目/project/<project>/账号/<account>/产出/review_pending/<content-id>.md
+<PROJECTS_ROOT>/<project>/账号/<account>/output/review_pending/<content-id>.md
 ```
 
 如果该项目没有账号级结构，退到：
 
 ```text
-项目/project/<project>/产出/review_pending/<content-id>.md
+<PROJECTS_ROOT>/<project>/output/review_pending/<content-id>.md
 ```
 
 指针文件内容只写 4 行，不复制文案/剪辑/封面数据：
@@ -222,4 +224,4 @@ description: |
 - 不编造发布时间、平台数据、账号基线或发布结果。
 - 不绕过平台登录、验证码、风控和权限。
 - 不把私域微信、真实客户、内部价格、成交路径写进公开发布内容。
-- 严格遵守当前项目的 `合规红线.md`（如健康/食品类不碰治疗、治愈、保证效果等暗示；不使用项目已废弃的旧素材）。每个项目的红线不同，以该项目红线文件为准。
+- 严格遵守当前项目的 `compliance.md`（如健康/食品类不碰治疗、治愈、保证效果等暗示；不使用项目已废弃的旧素材）。每个项目的红线不同，以该项目红线文件为准。

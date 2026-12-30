@@ -4,6 +4,8 @@ description: |
   内容生产闭环管理。用于给一条内容生成唯一内容ID、创建或更新状态卡、记录选题/文案/剪辑/封面/发布/复盘各环节产物路径、检查流程卡点，并把发布后的复盘结论分发回选题、文案、剪辑、封面、发布规律。触发场景：/sf-media-loop、创建内容卡、查某条内容进度、检查生产线卡在哪、把复盘写回上游。
 ---
 
+> **调用前先检查项目关联**。先定位用户打开的框架根目录（含 AGENTS.md 和 skills/sf/），读取其 `.sf/config.json`，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节检查并复用当前项目，再执行本技能。未关联就询问已有项目地址或新建位置和名称，已提供则直接处理。仅执行该节，不触发建档访谈。
+
 # sf-media-loop
 
 > This file is the project-level source of truth for this sf skill. Maintain long-form logic here.
@@ -24,15 +26,15 @@ description: |
 
 必须读取：
 
-- `项目/project/<project>/项目信息.md`
-- `项目/project/<project>/复盘.md`
+- `<PROJECTS_ROOT>/<project>/project-info.md`
+- `<PROJECTS_ROOT>/<project>/review.md`
 - 对应账号的人设信息、过往内容、产出目录
 - 如已存在，读取本条内容状态卡
 - 如涉及发布后回流，读取 `sf-media-review` 输出或用户提供的数据
 
 需要合规判断时再读：
 
-- `项目/project/<project>/合规红线.md`
+- `<PROJECTS_ROOT>/<project>/compliance.md`
 - 对应项目口播规则
 
 ## 核心原则
@@ -42,7 +44,7 @@ description: |
 - 不把一次成功直接写成规律；复盘结论分为“事实、假设、待验证规律”。
 - 缺数据标 `未知`，不能脑补。
 - 只写回被复盘证据支持的结论。
-- **闭环硬门槛**：未复盘的发布会在 `产出/review_pending/` 下留指针；sf-media-loop 分配新 ID 或推进新内容前必须先扫这个目录，欠债到阈值就卡放行。
+- **闭环硬门槛**：未复盘的发布会在 `output/review_pending/` 下留指针；sf-media-loop 分配新 ID 或推进新内容前必须先扫这个目录，欠债到阈值就卡放行。
 - 扫 `review_pending/` 时**只认文件名形如 `<content-id>.md` 的指针**（即以日期开头、不含下划线前缀的 .md 文件）。以 `_` 开头的辅助文件（如 `_README.md`）不计入欠债数。
 
 ## 内容 ID 规则
@@ -89,7 +91,7 @@ YYYY-MM-DD-<project>-<account>-NNN
 优先保存到对应账号：
 
 ```text
-项目/project/<project>/账号/<account>/产出/内容循环/
+<PROJECTS_ROOT>/<project>/账号/<account>/output/内容循环/
 ```
 
 如果该目录不存在，可以创建。
@@ -100,10 +102,10 @@ YYYY-MM-DD-<project>-<account>-NNN
 <content-id>.md
 ```
 
-如果当前项目没有账号级 `产出/` 结构，保存到：
+如果当前项目没有账号级 `output/` 结构，保存到：
 
 ```text
-项目/project/<project>/产出/内容循环/
+<PROJECTS_ROOT>/<project>/output/内容循环/
 ```
 
 ## 状态卡模板
@@ -205,10 +207,10 @@ YYYY-MM-DD-<project>-<account>-NNN
 当用户说“给这条内容建卡”“创建内容ID”“开始一条内容循环”时：
 
 1. 确认项目、账号、平台。
-2. **扫 `产出/review_pending/`**（账号级优先，否则项目级）：
+2. **扫 `output/review_pending/`**（账号级优先，否则项目级）：
    - 0 条：正常放行。
    - 1–2 条：警告"你有 X 条未复盘的发布：<列出内容ID>"，但允许继续建卡。
-   - ≥3 条：**阻塞**。不生成新内容 ID，告诉用户先走 `sf-media-review` 清掉至少一条堆积再回来建卡。阈值可被用户临时覆盖（"知道，我就是要建"），但要在变更记录里留一行"用户覆盖闭环门槛"。
+   - ≥3 条：**阻塞**。不生成新内容 ID，告诉用户先走 `sf-media-review` 处理到不足 3 条再回来建卡。
 3. 生成内容 ID。
 4. 创建状态卡。
 5. 把当前已有的选题、文案或素材路径写入卡片。
@@ -233,8 +235,8 @@ YYYY-MM-DD-<project>-<account>-NNN
 
 当用户说“卡在哪”“查进度”“今天该干嘛”时：
 
-1. 扫描对应项目/账号 `产出/内容循环/`。
-2. 扫描对应 `产出/review_pending/`，列出所有欠债的 `<content-id>`——这是最高优先级卡点，复盘没走完等于整条生产线不闭环。
+1. 扫描对应项目/账号 `output/内容循环/`。
+2. 扫描对应 `output/review_pending/`，列出所有欠债的 `<content-id>`——这是最高优先级卡点，复盘没走完等于整条生产线不闭环。
 3. 按状态分组。
 4. 找出最阻塞发布的 1-3 条；如果 review_pending 堆积，先把它们列在"今天优先处理"的最上面。
 5. 输出每条的下一步动作和应调用的 skill。
@@ -284,11 +286,11 @@ YYYY-MM-DD-<project>-<account>-NNN
 
 状态卡本身写入：
 
-- `项目/project/<project>/账号/<account>/产出/内容循环/`
+- `<PROJECTS_ROOT>/<project>/账号/<account>/output/内容循环/`
 
 复盘确认后的规律建议写入：
 
-- `项目/project/<project>/复盘.md`
+- `<PROJECTS_ROOT>/<project>/review.md`
 - 对应账号 `过往内容.md`
 - 如项目已有决策系统：
   - 事实 -> `决策/01_事实/`
@@ -313,4 +315,4 @@ YYYY-MM-DD-<project>-<account>-NNN
 - 不跨项目混用内容卡。
 - 不覆盖旧状态卡；更新时保留变更记录。
 - 不把私有项目资料复制到公开材料。
-- 涉及健康/食品/金融等强合规赛道时，状态卡也要标记合规风险，不把效果承诺写成事实（以项目 `合规红线.md` 为准）。
+- 涉及健康/食品/金融等强合规赛道时，状态卡也要标记合规风险，不把效果承诺写成事实（以项目 `compliance.md` 为准）。

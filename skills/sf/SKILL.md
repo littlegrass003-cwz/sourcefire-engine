@@ -4,6 +4,8 @@ description: SF 内容操盘系统主入口。不确定用哪个技能时用它�
 source_of_truth: skills/sf/SKILL.md
 ---
 
+> **调用前先检查项目关联**。先定位用户打开的框架根目录（含 AGENTS.md 和 skills/sf/），读取其 `.sf/config.json`，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节检查并复用当前项目，再执行本技能。未关联就询问已有项目地址或新建位置和名称，已提供则直接处理。仅执行该节，不触发建档访谈。
+
 # sf
 
 > This file is the project-level source of truth for this sf skill. Historical notes below that mention `_prompts源` or `save_skill` are legacy context only. Maintain long-form logic here.
@@ -35,7 +37,7 @@ source_of_truth: skills/sf/SKILL.md
 ## 模式A：任务前路由（两级分诊）
 
 ### 第一步：确认项目（内容/商业类才需要；通用设计可跳过）
-涉及某个账号/门店的内容或商业时，先确认是哪个项目（决定读哪套档案）——看 `项目/project/` 下有哪些已建档项目，或是新项目（用 `/sf-core-info` 先建档）。不确定就问一句。纯通用设计（给任意品牌做 logo 等）可不绑项目。
+涉及某个账号/门店的内容或商业时，先确认是哪个项目（决定读哪套档案）——看 `<PROJECTS_ROOT>/` 下有哪些已建档项目，或是新项目（用 `/sf-core-info` 先建档）。不确定就问一句。纯通用设计（给任意品牌做 logo 等）可不绑项目。
 
 ### 第二步：先分领域（6 大领域）
 
@@ -152,10 +154,10 @@ source_of_truth: skills/sf/SKILL.md
 - **🎨 design（设计，4个，子入口 `/sf-design`）**：sf-design-logo / -icon / -graphic / -interior
 - **📚 know（知识，1个）**：sf-know-zhishi
 - **⚙️ core（核心·信息收集，1个）**：sf-core-info
-- **项目**：`项目/project/<项目>/`（每个账号/门店/IP 一个文件夹，各自的人设/商业/合规档案）。有哪些项目看该目录；新项目用 `/sf-core-info` 建档。
-- **知识库**：`知识库/concepts/`(概念卡) + `books/`(学科地图+书单) + `reference/`(拆解库/模板库)
+- **项目**：`<PROJECTS_ROOT>/<项目>/`（每个账号/门店/IP 一个文件夹，各自的人设/商业/合规档案）。有哪些项目看该目录；新项目用 `/sf-core-info` 建档。
+- **知识库**：`knowledge/concepts/`(概念卡) + `books/`(学科地图+书单) + `reference/`(breakdown/模板库)
 
 ## 限制
 - 只分诊+衔接，不代替具体技能做深度创作。
 - 分诊拿不准时，宁可问一句用户，不瞎猜。
-- 内容/商业类始终先认项目（看 `项目/project/` 下有哪些），项目不可串；纯通用设计可不绑项目。
+- 内容/商业类始终先认项目（看 `<PROJECTS_ROOT>/` 下有哪些），项目不可串；纯通用设计可不绑项目。

@@ -4,6 +4,8 @@ description: |
   内容复盘与回流。记录发布数据，判断爆/平/扑，提炼有效规律，把好内容回流到项目知识库和决策系统。
 ---
 
+> **调用前先检查项目关联**。先定位用户打开的框架根目录（含 AGENTS.md 和 skills/sf/），读取其 `.sf/config.json`，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节检查并复用当前项目，再执行本技能。未关联就询问已有项目地址或新建位置和名称，已提供则直接处理。仅执行该节，不触发建档访谈。
+
 # sf-media-review
 
 这是SF 内容操盘系统的复盘回流技能。它解决的是：
@@ -16,11 +18,11 @@ description: |
 
 复盘前先读：
 
-- `项目/project/<project>/项目信息.md`
-- `项目/project/<project>/复盘.md`
+- `<PROJECTS_ROOT>/<project>/project-info.md`
+- `<PROJECTS_ROOT>/<project>/review.md`
 - 对应账号的人设与过往内容
 - 被复盘的文案、选题或直播稿
-- `合规红线.md`
+- `compliance.md`
 - 如存在，读 `决策/我的当前状态.md`
 
 ## 需要收集的数据
@@ -62,22 +64,22 @@ description: |
 
 必须更新：
 
-- `项目/project/<project>/复盘.md`
+- `<PROJECTS_ROOT>/<project>/review.md`
 
 表现好的内容，按项目结构回流：
 
-- 文案正文 -> `产出/已发布/` 或 `知识库/过往文案/`
-- 可复用开头 / 金句 / 素材 -> `知识库/素材库/`
+- 文案正文 -> `output/published/` 或 `knowledge/past-copy/`
+- 可复用开头 / 金句 / 素材 -> `knowledge/assets/`
 - 稳定规律 -> `决策/02_规律/`
 - 待验证问题 -> `决策/04_待解/`
 - 已确认事实 -> `决策/01_事实/`
 
 ## 闭环硬门槛：清 review_pending 指针 + 推状态卡
 
-复盘完成（写回复盘.md 和必要的规律分发之后），**必须**完成以下两步，才能算这条内容闭环：
+复盘完成（写回review.md 和必要的规律分发之后），**必须**完成以下两步，才能算这条内容闭环：
 
-1. **删除** `项目/project/<project>/账号/<account>/产出/review_pending/<content-id>.md`（或项目级 `产出/review_pending/<content-id>.md`）。删不掉就当前流程视为未完成。
-2. **把 sf-media-loop 状态卡状态推到 `已闭环`**，并在变更记录里加一行 `YYYY-MM-DD：sf-media-review 已清 review_pending 指针`。
+1. **把 sf-media-loop 状态卡状态推到 `已闭环`**，并在变更记录里加一行 `YYYY-MM-DD：sf-media-review 已完成复盘回填`。
+2. 确认状态卡保存成功后**删除** `<PROJECTS_ROOT>/<project>/账号/<account>/output/review_pending/<content-id>.md`（或项目级 `output/review_pending/<content-id>.md`）。删不掉就当前流程视为未完成。
 
 前置检查：
 

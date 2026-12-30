@@ -1,6 +1,6 @@
 # Agent Operating Rules
 
-This is a private SourceFire content operations workspace. It contains real client projects and private business strategy.
+This public framework uses an external private workspace.
 
 ## Universal Front Door (any host)
 
@@ -18,18 +18,20 @@ The source of truth for skill logic is always `skills/*/SKILL.md`. Distribution 
 
 ## Start Here
 
+**调用前先检查项目关联**。先定位用户打开的框架根目录（含 AGENTS.md 和 skills/sf/），读取其 `.sf/config.json`，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节检查并复用当前项目，再执行本技能。已配置项目集合但未选中项目时，优先从该集合选择。没有集合时询问已有项目地址或新建位置和名称。仅执行该节，不触发建档访谈。
+
 Before doing project work:
 
 1. Read `SOURCE_OF_TRUTH.md`.
-2. Identify the active project under `项目/project/`, or start a new one with `/sf-core-info`.
-3. Read the active project's `项目信息.md`, `合规红线.md`, `复盘.md`, account persona files, and relevant output indexes.
+2. Resolve `<PROJECTS_ROOT>` from `projects_root` and select `active_project` using the project association rules above.
+3. Read the active project's `project-info.md`, `compliance.md`, `review.md`, account persona files, and relevant output indexes.
 4. Read the relevant `skills/*/SKILL.md` before applying an `sf-*` workflow.
 
 ## Project Roles
 
-- `项目/project/<项目>/`: each real project (one folder per account/store/IP). **Private — gitignored, never shipped publicly.** Each holds its own 项目信息 / 口播规则 / 合规红线 / 复盘 and account files. Treat every real project as confidential; read that project's own `合规红线.md` for its specific compliance rules.
-- `项目/_项目模板/`: the empty, reusable template (the only project-layer item that ships publicly). Copy it to start a new project.
-- `知识库/`: global, de-identified knowledge base — neutral concept cards + reference libraries, open-sourceable.
+- `<PROJECTS_ROOT>/<项目>/`: each real project (one folder per account/store/IP). **Private — external, never shipped publicly.** Each holds its own 项目信息 / 口播规则 / 合规红线 / 复盘 and account files. Treat every real project as confidential; read that project's own `compliance.md` for its specific compliance rules.
+- `projects/_template/`: the empty, reusable template (the only project-layer item that ships publicly). Copy it to start a new project.
+- `knowledge/`: global, de-identified knowledge base — neutral concept cards + reference libraries, open-sourceable.
 - `skills/`: source of truth for all sf skills.
 - `CLAUDE.md`, `CHATGPT.md`, `WORKBUDDY.md`: thin per-host entry shims that redirect to this file. No logic of their own.
 
@@ -45,10 +47,10 @@ When creating public materials, replace real projects with fake demo names and f
 
 ## Knowledge Write Rule (prevents polluting the global knowledge base)
 
-The global knowledge base (`知识库/concepts/`, `books/`, `reference/`) is **neutral, reusable ammunition — fully open-sourceable**. It must stay that way. Binding rules for any skill or action that writes into it:
+The global knowledge base (`knowledge/concepts/`, `books/`, `reference/`) is **neutral, reusable ammunition — fully open-sourceable**. It must stay that way. Binding rules for any skill or action that writes into it:
 
 1. **Global cards describe the source material only** (a book's / article's idea, mechanism, counter-intuitive point). They must **never** contain a real project name, account name, client name, brand name, price, or any project-specific landing detail.
-2. **Direction is always global → project, never the reverse.** First distill a neutral global concept card. Then, if the user wants it applied to a specific business, generate a **project-specific** card and write it into `项目/project/<项目>/知识库/` — never fold that landing content back into the global card.
+2. **Direction is always global → project, never the reverse.** First distill a neutral global concept card. Then, if the user wants it applied to a specific business, generate a **project-specific** card and write it into `<PROJECTS_ROOT>/<项目>/knowledge/` — never fold that landing content back into the global card.
 3. The two-step is user-led: after writing the neutral card, **ask** whether to land it onto a specific project; only on confirmation write the project version. (See `skills/sf-know-zhishi/SKILL.md`.)
 4. Global concept cards carry **no "可用于哪些项目" field**. Project fit lives in the project layer, not the global card.
 
@@ -82,7 +84,7 @@ Use the `sf` workflow as the route:
 ## Quality Rules
 
 - Do not invent facts, data, testimonials, dates, prices, or claims.
-- Obey the active project's `合规红线.md` for its赛道-specific rules. Common examples: health/food projects avoid medical efficacy claims (no treatment, cure, guaranteed results, absolute terms); training/finance projects avoid income/outcome guarantees. Each project's red lines differ — the project file is authoritative.
+- Obey the active project's `compliance.md` for its赛道-specific rules. Common examples: health/food projects avoid medical efficacy claims (no treatment, cure, guaranteed results, absolute terms); training/finance projects avoid income/outcome guarantees. Each project's red lines differ — the project file is authoritative.
 - Do not reuse materials a project has explicitly marked obsolete.
 - Every new strategic conclusion should be written back to the relevant project file, snapshot, or decision record.
 
@@ -91,7 +93,7 @@ Use the `sf` workflow as the route:
 The content loop is a closed loop, not a one-way pipeline. The following is binding and overrides any convenience shortcut:
 
 1. **Nothing counts as "published" until it has passed through `sf-media-review`.** `sf-media-fabu` producing a publish package is not the end state.
-2. **`sf-media-fabu` must write a pointer file** at `项目/project/<project>/账号/<account>/产出/review_pending/<content-id>.md` (or project-level `产出/review_pending/` if the project has no account-level structure) every time it finalizes a publish. The pointer holds only: content ID, publish time, platform, and the path to the sf-media-loop status card. No data duplication.
+2. **`sf-media-fabu` must write a pointer file** at `<PROJECTS_ROOT>/<project>/账号/<account>/output/review_pending/<content-id>.md` (or project-level `output/review_pending/` if the project has no account-level structure) every time it finalizes a publish. The pointer holds only: content ID, publish time, platform, and the path to the sf-media-loop status card. No data duplication.
 3. **`sf-media-review` must delete the matching pointer** when it finishes data backfill and writes conclusions to project memory. It also pushes the sf-media-loop status card to `已闭环`. Pointerless publishes cannot be reviewed — refuse and tell the user to re-run `sf-media-fabu`.
 4. **`sf-media-loop` must scan the active project/account `review_pending/` before issuing a new content ID or advancing the next piece.** If 3 or more pointers are stacked, block ID issuance and tell the user to clear the backlog via `sf-media-review` first. If 1–2 are stacked, warn but allow.
 
@@ -102,3 +104,5 @@ The purpose is to prevent the loop from degrading into write-only output. Every 
 Long-form skill logic belongs in `skills/*/SKILL.md` — the single source of truth. Hosts read these files directly (copy `skills/*` into the host's skills directory, or open this workspace folder); there is no bridge/pointer layer to keep in sync.
 
 The per-host entry shims (`CLAUDE.md`, `CHATGPT.md`, `WORKBUDDY.md`) and the host table under "Universal Front Door" are the cross-platform contract: any new host gets a 3-line shim that redirects here, never its own copy of the rules. Keep the host table in sync with the shims that exist.
+
+全局知识库兼容旧目录。框架内没有 `knowledge/` 时使用已有的 `知识库/`，不另建副本。项目专属知识始终留在外部项目中。

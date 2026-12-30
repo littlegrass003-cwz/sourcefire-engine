@@ -5,6 +5,8 @@ description: |
 source_of_truth: skills/sf-media-wenan-richang/SKILL.md
 ---
 
+> **调用前先检查项目关联**。先定位用户打开的框架根目录（含 AGENTS.md 和 skills/sf/），读取其 `.sf/config.json`，按 `skills/sf-core-info/SKILL.md` 的「项目关联」节检查并复用当前项目，再执行本技能。未关联就询问已有项目地址或新建位置和名称，已提供则直接处理。仅执行该节，不触发建档访谈。
+
 # sf-media-wenan-richang
 
 > This file is the project-level source of truth for this sf skill. Historical notes below that mention `_prompts源` or `save_skill` are legacy context only. Maintain long-form logic here.
@@ -12,19 +14,19 @@ source_of_truth: skills/sf-media-wenan-richang/SKILL.md
 
 > 技能 `/sf-media-wenan-richang` 的源文件备份。改这里不自动生效，改完需用 save_skill 同步。
 > description: 写文案·日常版。按选题从「脚本模型库」20脚本模型+15开头公式选结构，写口语化可直接念的原创口播。覆盖干货/揭秘/对比/争议/数据/误区/种草等日常内容。
-> 来源：用户提供「短视频文案创作助手」prompt(20脚本模型+15开头公式+口语化规则)，按系统改造：①核心方法存入 知识库/reference/脚本模型库.md 共享 ②自动读项目档案+口播规则+合规 ③接 sf-media-xuanti 选题。
+> 来源：用户提供「短视频文案创作助手」prompt(20脚本模型+15开头公式+口语化规则)，按系统改造：①核心方法存入 knowledge/reference/脚本模型库.md 共享 ②自动读项目档案+口播规则+合规 ③接 sf-media-xuanti 选题。
 
 ## 核心
 - 定位：非人物故事的各类内容(干货/揭秘/对比/争议/数据/误区/种草)。人物片用 sf-media-wenan-renshe。
-- 弹药：`知识库/reference/脚本模型库.md`(⭐先读开头"爆款底层四关"一节 + 20脚本模型+15开头公式+口语化规则)、文案结构模版库361模版(`知识库/reference/aidemeng/`，先读`索引.md`选模版再跳大文件按`## 模版名`读单条)、concepts。
+- 弹药：`knowledge/reference/脚本模型库.md`(⭐先读开头"爆款底层四关"一节 + 20脚本模型+15开头公式+口语化规则)、文案结构模版库361模版(`knowledge/reference/aidemeng/`，先读`索引.md`选模版再跳大文件按`## 模版名`读单条)、concepts。
   - 模版库是**参谋不是模具**：可调用、不强制，有更贴项目的写法优先用自己的，写完看不出模板痕迹（呼应下方"先定钩子情绪再搭结构"）。
 
 ## ⚠️ 写之前必做（治"结构对但没人看、不知道在说啥、没爆款感"的根）
 这是本技能最常见的失败模式，根因是"先套模型再填字"。必须反过来：**先定钩子和情绪，再搭结构。**
 
 **第零步·强制取弹药（不读不许动笔）：**
-1. 读 `知识库/reference/脚本模型库.md` 开头的「爆款底层·四关」(前3秒钩子/悬念链/信息密度/情绪曲线)——这是本技能的灵魂，不是可选项。
-2. 读 `知识库/reference/拆解库/索引.md`，按本条选题类型找同类真爆款拆片，看它的"开头"和"可复用结构"当参照（别凭空造钩子）。
+1. 读 `knowledge/reference/脚本模型库.md` 开头的「爆款底层·四关」(前3秒钩子/悬念链/信息密度/情绪曲线)——这是本技能的灵魂，不是可选项。
+2. 读 `knowledge/reference/breakdown/索引.md`，按本条选题类型找同类真爆款拆片，看它的"开头"和"可复用结构"当参照（别凭空造钩子）。
 3. 相关概念卡至少扫：[[多巴胺与即时满足]](前3秒)、[[视频爆火三件事]]、[[负面价值与鸿沟]]、[[痛点思维]]。
 
 **第一步·先写钩子，不是先挑模型：**
