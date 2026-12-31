@@ -9,7 +9,7 @@
 
 ![首次建店完成后，进入由公域获客、私域成交、结果记录、分析决策构成的日常循环](docs/images/daily-cycle.png)
 
-[查看流程大图](docs/images/daily-cycle.png) · [快速开始](#快速开始) · [日常使用](#日常使用) · [技能目录](#技能目录) · [命令行](#命令行) · [迁移与备份](#迁移与备份)
+[查看流程大图](docs/images/daily-cycle.png) · [快速开始](#快速开始) · [日常使用](#日常使用) · [技能目录](#技能目录) · [迁移与备份](#迁移与备份)
 
 ## 快速开始
 
@@ -164,28 +164,6 @@ AI 会根据当前工具和权限选择[安装方式](INSTALL.md)。如果会话
 - [sf-design-interior](skills/sf-design-interior/SKILL.md) · 室内空间设计
 
 </details>
-
-## 命令行
-
-喜欢用终端的用户可以在引擎根目录运行以下命令。工具使用 Python 3 标准库。路径相对于引擎根目录解析，含空格时请加引号。
-
-**新建工作空间和第一个项目**
-
-```bash
-python3 tools/workspace.py init ../sourcefire-workspace
-python3 tools/workspace.py create "社区面馆" --parent ../sourcefire-workspace/projects
-python3 tools/workspace.py check
-```
-
-**关联已有工作空间并切换项目**
-
-```bash
-python3 tools/workspace.py link ../sourcefire-workspace
-python3 tools/workspace.py select "社区面馆"
-python3 tools/workspace.py check
-```
-
-`link` 接收包含 `projects/` 的工作空间目录。`select` 接收当前集合里的项目文件夹名。切换项目会清除上一个账号的选择。每个工作空间独立记住自己的选择。
 
 ## 迁移与备份
 
