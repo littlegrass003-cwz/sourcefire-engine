@@ -8,7 +8,7 @@
 | Claude Code | [安装个人技能](install/claude.md) |
 | Grok | [检查本地能力或临时体验](install/grok.md) |
 | ChatGPT | [区分本机会话与云端会话](install/chatgpt.md) |
-| WorkBuddy | 打开 Skill 商店，搜索 `sourcefire engine`，点击安装即可。无需下载仓库。 |
+| WorkBuddy | 在「发现」搜索 `sourcefire`，切到「技能」，打开 **SourceFire Engine**。按提示安装并启用，点击「去试试」。无需下载仓库。 |
 
 若无法解析相对链接，将路径接在 `https://raw.githubusercontent.com/littlegrass003-cwz/sourcefire-engine/main/` 后读取。GitHub 页面和原始文件可互为备用。无法获取指南时说明具体阻碍，不猜测内容。
 

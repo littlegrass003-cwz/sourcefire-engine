@@ -24,7 +24,20 @@ https://github.com/littlegrass003-cwz/sourcefire-engine/blob/main/INSTALL.md
 
 AI 会根据当前工具和权限选择[安装方式](INSTALL.md)。如果会话无法访问你的电脑，可以先在对话里临时体验，项目不会保存到本机。
 
-**WorkBuddy** 用户，打开 Skill 商店，搜索 `sourcefire engine`，点击安装即可。
+**WorkBuddy** 用户可直接在应用内安装，无需下载仓库。
+
+1. 点击左侧「发现」，在右上角搜索 `sourcefire`。
+2. 切到「技能」，打开 **SourceFire Engine** 卡片。
+3. 首次使用时按提示安装。确认右上角开关已开启，点击「去试试」。
+
+<details>
+<summary>查看 WorkBuddy 搜索和启用截图</summary>
+
+![在发现页搜索 sourcefire，选择技能下的 SourceFire Engine](docs/images/workbuddy-search.png)
+
+<img src="docs/images/workbuddy-enabled.png" width="560" alt="技能已启用，点击去试试">
+
+</details>
 
 安装后打开新对话，发送「用 Sourcefire Engine 帮我开始」。也可以在 Codex 输入 `$sf`，在 Claude Code 输入 `/sf`。
 
