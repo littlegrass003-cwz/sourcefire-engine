@@ -1,4 +1,4 @@
-# 源火内容操盘引擎安装指南
+# Sourcefire Engine 安装指南
 
 收到安装请求后，先识别当前工具，再读取对应指南。请替用户完成可执行的步骤。仅在无法识别工具时询问工具名称，系统要求授权时说明用途。
 
@@ -21,7 +21,7 @@
 3. 在新建的暂存目录中保留原有结构，复制 `skills/`、`templates/`、`tools/`、`AGENTS.md`、`SOURCE_OF_TRUTH.md`、`CLAUDE.md`、`CHATGPT.md`、`WORKBUDDY.md` 和 `LICENSE`。确认 `skills/sf/SKILL.md`、`skills/sf-core-info/SKILL.md`、`templates/project/project-info.md`、`tools/workspace.py` 可读后移入引擎根目录。无需 Node.js、npm 或 pip。
 4. 按对应指南注册真实的 `skills/sf/` 目录副本，保留 YAML 头，在正文开头插入以下说明，把占位符换成本机绝对路径。其他技能仍从引擎目录按需读取。
 
-   > 用户级源火安装。引擎根目录为「<引擎绝对路径>」。先读取该目录的 AGENTS.md 和 SOURCE_OF_TRUTH.md。所有引擎相对路径和工具命令均以此目录为基准。当前聊天目录不自动关联为项目。仅按用户请求创建或关联外部工作空间。
+   > 已为当前用户安装 Sourcefire Engine。引擎根目录为「<引擎绝对路径>」。先读取该目录的 AGENTS.md 和 SOURCE_OF_TRUTH.md。所有引擎相对路径和工具命令均以此目录为基准。当前聊天目录不自动关联为项目。仅按用户请求创建或关联外部工作空间。
 
 5. 从引擎外验证入口可读、路径指向正确、主技能和项目模板可访问。检测 Python 3（包括 Windows 的 `py -3`），可用时在引擎根运行 `python3 tools/workspace.py --help` 或等效命令。缺少 Python 时说明工作空间工具暂不可用，仍可临时体验。安装期间不创建项目，不读取私人资料。
 6. 清理本次临时文件。简短说明已验证的结果和对应启动方式。未验证宿主加载时提示新开会话测试，不能宣称调用已通过。

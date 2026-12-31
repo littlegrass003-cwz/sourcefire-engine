@@ -15,12 +15,12 @@
 
 ## 快速开始
 
-### 1. 安装源火
+### 1. 安装 Sourcefire Engine
 
 **Codex、Claude Code、Grok、ChatGPT** 用户，复制下面这条指令发给 AI 即可。
 
 ```text
-请帮我安装源火内容操盘引擎：
+请帮我安装 Sourcefire Engine：
 https://github.com/littlegrass003-cwz/sourcefire-engine/blob/main/INSTALL.md
 ```
 
@@ -28,7 +28,7 @@ AI 会根据当前工具和权限选择[安装方式](INSTALL.md)。如果会话
 
 **WorkBuddy** 用户，打开 Skill 商店，搜索 `sourcefire engine`，点击安装即可。
 
-安装后打开新对话，发送「用源火帮我开始」。也可以在 Codex 输入 `$sf`，在 Claude Code 输入 `/sf`。
+安装后打开新对话，发送「用 Sourcefire Engine 帮我开始」。也可以在 Codex 输入 `$sf`，在 Claude Code 输入 `/sf`。
 
 ### 2. 选择工作空间
 
