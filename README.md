@@ -108,6 +108,11 @@ AI 会根据当前工具和权限选择[安装方式](INSTALL.md)。如果会话
 
 ## 技能目录
 
+![32 个技能速查图，涵盖项目与知识、选题与采访、写作与分析、制作与复盘、客户运营、商业与设计](docs/images/skill-catalog.png)
+
+<details>
+<summary>展开技能链接，查看用法或复制命令</summary>
+
 共 32 个技能。拿不准用哪个时，从 [sf](skills/sf/SKILL.md) 开始。点击名称可查看具体输入、步骤和输出。
 
 ### 项目与知识
@@ -159,6 +164,8 @@ AI 会根据当前工具和权限选择[安装方式](INSTALL.md)。如果会话
 - [sf-design-icon](skills/sf-design-icon/SKILL.md) · 图标体系
 - [sf-design-graphic](skills/sf-design-graphic/SKILL.md) · 平面物料
 - [sf-design-interior](skills/sf-design-interior/SKILL.md) · 室内空间设计
+
+</details>
 
 ## 命令行
 
