@@ -15,30 +15,20 @@
 
 ## 快速开始
 
-### 1. 下载并打开引擎
+### 1. 安装源火
 
-下载仓库压缩包并解压，或在终端运行以下命令。
-
-```bash
-git clone https://github.com/littlegrass003-cwz/sourcefire-engine.git
-cd sourcefire-engine
-```
-
-用支持本地文件操作的 AI 工具打开整个 `sourcefire-engine` 目录。使用现有技能无需先复制到全局技能目录。各工具对斜杠命令和文件访问的支持不同。
-
-| 工具 | 从哪里开始 |
-| --- | --- |
-| <img src="docs/images/platforms/codex.png" width="22" height="22" align="absmiddle" alt=""> **Codex** | 打开项目后读取 [AGENTS.md](AGENTS.md) |
-| <img src="docs/images/platforms/claude-code.png" width="22" height="22" align="absmiddle" alt=""> **Claude Code** | [CLAUDE.md](CLAUDE.md) 指向同一份规则 |
-| <img src="docs/images/platforms/grok.png" width="22" height="22" align="absmiddle" alt=""> **Grok** | 在能访问引擎文件的会话中发送下面的开场语 |
-| <img src="docs/images/platforms/chatgpt.png" width="22" height="22" align="absmiddle" alt=""> **ChatGPT** | 在能访问引擎文件的会话中发送下面的开场语 |
-| <img src="docs/images/platforms/workbuddy.png" width="22" height="22" align="absmiddle" alt=""> **WorkBuddy** | 在能访问引擎文件的会话中发送下面的开场语 |
+**Codex、Claude Code、Grok、ChatGPT** 用户，复制下面这条指令发给 AI 即可。
 
 ```text
-先读 AGENTS.md，再读 skills/sf/SKILL.md。帮我检查当前工作空间，列出可以选择的项目。
+请帮我安装源火内容操盘引擎：
+https://github.com/littlegrass003-cwz/sourcefire-engine/blob/main/INSTALL.md
 ```
 
-如果工具不识别 `/sf`，直接用这句开场语。没有本地文件权限时可以用提供的材料临时体验，但无法在电脑上保存项目或切换配置。
+AI 会根据当前工具和权限选择[安装方式](INSTALL.md)。如果会话无法访问你的电脑，可以先在对话里临时体验，项目不会保存到本机。
+
+**WorkBuddy** 用户，打开 Skill 商店，搜索 `sourcefire engine`，点击安装即可。
+
+安装后打开新对话，发送「用源火帮我开始」。也可以在 Codex 输入 `$sf`，在 Claude Code 输入 `/sf`。
 
 ### 2. 选择工作空间
 
